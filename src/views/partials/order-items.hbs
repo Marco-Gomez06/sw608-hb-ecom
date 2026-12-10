@@ -1,0 +1,9 @@
+<ul class="mini-items">
+  {{#each items}}
+  <li class="mini-item">
+    <img src="{{image}}" alt="" width="56" height="56">
+    <div><p class="mini-item__name">{{name}}</p><p class="muted small">{{qty}} × {{formatCurrency unitPrice ../currency}}</p></div>
+    <p class="mini-item__total">{{formatCurrency lineTotal ../currency}}</p>
+  </li>
+  {{/each}}
+</ul>

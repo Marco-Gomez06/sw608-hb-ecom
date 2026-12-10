@@ -1,6 +1,24 @@
 <article class="card">
-  <h3 class="card__title"><a href="/productos/{{slug}}">{{name}}</a></h3>
-  <p class="card__price">{{money price currency}}</p>
-  <p class="card__rating">{{{stars rating}}}</p>
-  {{{stockBadge stock}}}
+  <a class="card__media" href="{{url}}" tabindex="-1" aria-hidden="true">
+    <img src="{{image}}" alt="" loading="lazy" width="480" height="480">
+    {{#if discount}}<span class="tag tag--sale">-{{discount}}%</span>{{else if isNew}}<span class="tag tag--new">{{t "product.new"}}</span>{{/if}}
+  </a>
+  <div class="card__body">
+    {{#if category}}<p class="card__category">{{category.name}} · {{brand}}</p>{{/if}}
+    <h3 class="card__title"><a href="{{url}}">{{name}}</a></h3>
+    <p class="card__desc">{{truncateSafe description 90}}</p>
+    <div class="card__rating">{{ratingStars rating}}<span class="muted">({{ratingCount}})</span></div>
+    <div class="card__footer">
+      {{> price}}
+      {{stockBadge stock}}
+    </div>
+    {{#if inStock}}
+    <form class="card__add" action="/carrito/items" method="post" data-add-to-cart>
+      <input type="hidden" name="productId" value="{{id}}">
+      <input type="hidden" name="slug" value="{{slug}}">
+      <input type="hidden" name="qty" value="1">
+      <button class="btn btn--ghost btn--block" type="submit" data-label-busy="{{t "product.adding"}}">{{> icon name="cart"}}<span>{{t "product.add"}}</span></button>
+    </form>
+    {{/if}}
+  </div>
 </article>

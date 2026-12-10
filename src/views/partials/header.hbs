@@ -1,8 +1,17 @@
 <header class="header">
-  <a href="/" class="header__logo">HB-ECOM</a>
-  <nav class="header__nav">
-    <a href="/productos">{{t "nav.catalog"}}</a>
-    <a href="/carrito">{{t "nav.cart"}} ({{cart.count}})</a>
-    <a href="?lang=es">ES</a> | <a href="?lang=en">EN</a>
-  </nav>
+  <div class="header__inner container">
+    <a href="/" class="logo" aria-label="{{t "nav.home"}} · HB-ECOM"><span class="logo__mark">hb</span><span class="logo__text">HB-ECOM</span></a>
+    <form class="search" action="/productos" method="get" role="search">
+      <label class="visually-hidden" for="site-search">{{t "nav.search"}}</label>
+      <input id="site-search" class="search__input" type="search" name="q" value="{{catalog.query.q}}" placeholder="{{t "catalog.searchPlaceholder"}}" autocomplete="off" maxlength="80">
+      <button class="search__btn" type="submit" aria-label="{{t "catalog.search"}}">{{> icon name="search"}}</button>
+    </form>
+    <nav class="nav" aria-label="{{t "nav.menu"}}">
+      <a class="nav__link{{#if nav.home}} is-active{{/if}}" href="/"{{#if nav.home}} aria-current="page"{{/if}}>{{t "nav.home"}}</a>
+      <a class="nav__link{{#if nav.catalog}} is-active{{/if}}" href="/productos"{{#if nav.catalog}} aria-current="page"{{/if}}>{{t "nav.catalog"}}</a>
+      {{> switcher labelKey="nav.language" options=languages}}
+      {{> switcher labelKey="nav.currency" options=currencies}}
+      <span data-region="cart-badge">{{> cart-badge cartBadge}}</span>
+    </nav>
+  </div>
 </header>
