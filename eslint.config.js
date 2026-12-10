@@ -1,6 +1,6 @@
 module.exports = [
   {
-    ignores: ['node_modules/**', 'coverage/**', 'public/js/templates.js'],
+    ignores: ['node_modules/**', 'coverage/**', 'build/**', 'public/js/**'],
   },
   {
     files: ['**/*.js'],
@@ -9,6 +9,7 @@ module.exports = [
       sourceType: 'commonjs',
       globals: {
         Buffer: 'readonly',
+        Intl: 'readonly',
         URL: 'readonly',
         URLSearchParams: 'readonly',
         __dirname: 'readonly',
@@ -50,7 +51,10 @@ module.exports = [
     languageOptions: {
       sourceType: 'module',
       globals: {
+        AbortController: 'readonly',
         CustomEvent: 'readonly',
+        FormData: 'readonly',
+        MutationObserver: 'readonly',
         Event: 'readonly',
         HTMLElement: 'readonly',
         document: 'readonly',
@@ -62,6 +66,11 @@ module.exports = [
         window: 'readonly',
       },
     },
+  },
+  {
+    // Callbacks de page.evaluate() que Playwright ejecuta dentro del navegador
+    files: ['tests/e2e/**/*.js'],
+    languageOptions: { globals: { document: 'readonly', location: 'readonly', window: 'readonly' } },
   },
   {
     files: ['tests/**/*.js'],
