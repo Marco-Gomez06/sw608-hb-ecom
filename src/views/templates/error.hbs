@@ -1,0 +1,6 @@
+<section class="container error-page">
+  <p class="error-page__code">{{error.status}}</p>
+  <h1>{{t "errors.serverTitle"}}</h1>
+  <p class="muted">{{#if error.message}}{{error.message}}{{else}}{{t "errors.serverText"}}{{/if}}</p>
+  <a class="btn btn--primary" href="/">{{t "errors.backHome"}}</a>
+</section>

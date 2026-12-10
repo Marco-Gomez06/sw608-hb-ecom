@@ -1,0 +1,31 @@
+{{#if isEmpty}}
+{{> empty-state icon="🛒" titleKey="cart.empty" hintKey="cart.emptyHint" url="/productos" ctaKey="cart.continue"}}
+{{else}}
+<div class="cart">
+  <ul class="cart__items">
+    {{#each items}}
+    <li class="cart-item" data-cart-item="{{id}}">
+      <a class="cart-item__media" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{image}}" alt="" width="96" height="96"></a>
+      <div class="cart-item__info">
+        <h3 class="cart-item__name"><a href="{{url}}">{{name}}</a></h3>
+        <p class="muted small">{{t "cart.unitPrice"}}: {{formatCurrency unitPrice}}</p>
+        {{stockBadge stock}}
+        {{#if adjusted}}<p class="small text-warning">{{t "cart.maxAvailable" count=maxQty}}</p>{{/if}}
+      </div>
+      <form class="cart-item__qty" action="/carrito/items/{{id}}" method="post" data-cart-update="{{id}}">
+        <input type="hidden" name="action" value="update">
+        <label class="visually-hidden" for="qty-{{id}}">{{t "cart.quantity"}}</label>
+        {{> quantity id=(concat "qty-" id) value=qty min=1 max=maxQty}}
+        <button class="btn btn--link btn--sm noscript-only" type="submit">{{t "cart.update"}}</button>
+      </form>
+      <p class="cart-item__total">{{formatCurrency lineTotal}}</p>
+      <form class="cart-item__remove" action="/carrito/items/{{id}}" method="post" data-cart-remove="{{id}}">
+        <input type="hidden" name="action" value="remove">
+        <button class="btn btn--icon" type="submit" aria-label="{{t "cart.remove"}}: {{name}}">{{> icon name="trash"}}</button>
+      </form>
+    </li>
+    {{/each}}
+  </ul>
+  {{> cart-summary this showCheckout=true}}
+</div>
+{{/if}}

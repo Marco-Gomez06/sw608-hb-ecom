@@ -1,11 +1,264 @@
 {
-  "app": { "title": "HB-ECOM Tienda" },
-  "nav": { "catalog": "Catálogo", "cart": "Carrito" },
-  "footer": { "rights": "SW608 · UNI · 2026-II" },
-  "home": { "title": "Destacados" },
-  "catalog": { "title": "Catálogo", "empty": "Sin resultados" },
-  "product": { "add": "Agregar al carrito", "reviews": "Reseñas" },
-  "cart": { "title": "Tu carrito", "empty": "Tu carrito está vacío", "total": "Total", "checkout": "Ir a pagar" },
-  "checkout": { "title": "Checkout", "fullName": "Nombre completo", "address": "Dirección", "pay": "Pagar (simulado)" },
-  "order": { "thanks": "¡Gracias por tu compra!", "number": "N° de pedido" }
+  "app": {
+    "title": "HB-ECOM Tienda",
+    "tagline": "Tecnología, hogar y estilo de vida con envío a todo el Perú"
+  },
+  "nav": {
+    "home": "Inicio",
+    "catalog": "Catálogo",
+    "cart": "Carrito",
+    "language": "Idioma",
+    "currency": "Moneda",
+    "skip": "Saltar al contenido",
+    "menu": "Menú principal",
+    "search": "Buscar productos"
+  },
+  "footer": {
+    "about": "Proyecto académico SW608 · Lenguajes de Dominio Específico · UNI",
+    "rights": "SW608 · UNI · 2026-II",
+    "built": "Vistas generadas íntegramente con plantillas Handlebars precompiladas.",
+    "demoXss": "Demostración XSS",
+    "simulated": "Tienda de demostración: los pagos son simulados."
+  },
+  "breadcrumbs": {
+    "label": "Ruta de navegación",
+    "home": "Inicio"
+  },
+  "home": {
+    "eyebrow": "Nueva temporada",
+    "heroTitle": "Todo lo que necesitas, en una sola tienda",
+    "heroSubtitle": "Descubre productos seleccionados, compara precios en soles o dólares y compra en minutos.",
+    "heroCta": "Explorar catálogo",
+    "featured": "Destacados",
+    "newArrivals": "Recién llegados",
+    "categories": "Compra por categoría",
+    "viewAll": "Ver todo",
+    "benefits": {
+      "shippingTitle": "Envío gratis",
+      "shippingText": "En pedidos desde {amount}",
+      "returnsTitle": "30 días de devolución",
+      "returnsText": "Cambia de opinión sin costo",
+      "secureTitle": "Pago seguro",
+      "secureText": "Checkout simulado y protegido"
+    }
+  },
+  "catalog": {
+    "title": "Catálogo",
+    "subtitle": "Filtra, ordena y encuentra lo que buscas",
+    "searchPlaceholder": "Buscar por nombre o marca…",
+    "search": "Buscar",
+    "filters": "Filtros",
+    "category": "Categoría",
+    "allCategories": "Todas las categorías",
+    "price": "Precio ({currency})",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "rating": "Calificación",
+    "ratingAny": "Cualquiera",
+    "ratingMin": "{value} estrellas o más",
+    "inStock": "Solo con stock",
+    "sort": "Ordenar por",
+    "sortOptions": {
+      "relevance": "Relevancia",
+      "newest": "Más recientes",
+      "priceAsc": "Precio: menor a mayor",
+      "priceDesc": "Precio: mayor a menor",
+      "rating": "Mejor calificados"
+    },
+    "apply": "Aplicar filtros",
+    "clear": "Limpiar filtros",
+    "results": {
+      "zero": "Ningún producto encontrado",
+      "one": "1 producto",
+      "other": "{count} productos"
+    },
+    "resultsFor": "para «{query}»",
+    "empty": "No encontramos productos con esos criterios",
+    "emptyHint": "Prueba con otra búsqueda o limpia los filtros.",
+    "loading": "Cargando productos…"
+  },
+  "pagination": {
+    "label": "Paginación",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {page} de {pages}"
+  },
+  "product": {
+    "add": "Agregar al carrito",
+    "adding": "Agregando…",
+    "quantity": "Cantidad",
+    "decrease": "Disminuir cantidad",
+    "increase": "Aumentar cantidad",
+    "reviews": "Reseñas de clientes",
+    "noReviews": "Este producto aún no tiene reseñas.",
+    "features": "Características",
+    "related": "También te puede interesar",
+    "description": "Descripción",
+    "availability": "Disponibilidad",
+    "sku": "SKU",
+    "brand": "Marca",
+    "category": "Categoría",
+    "ratingCount": {
+      "zero": "Sin reseñas",
+      "one": "1 reseña",
+      "other": "{count} reseñas"
+    },
+    "new": "Nuevo",
+    "sale": "Oferta",
+    "gallery": "Galería de imágenes",
+    "showImage": "Ver imagen {n}",
+    "addedOn": "Publicado {when}",
+    "unavailable": "No disponible",
+    "view": "Ver detalle",
+    "taxIncluded": "Precio incluye IGV"
+  },
+  "stock": {
+    "out": "Agotado",
+    "low": {
+      "one": "¡Última unidad!",
+      "other": "Últimas {count} unidades"
+    },
+    "ok": "En stock"
+  },
+  "rating": {
+    "label": "{value} de 5 estrellas"
+  },
+  "cart": {
+    "title": "Tu carrito",
+    "badge": {
+      "zero": "Carrito vacío",
+      "one": "1 artículo en el carrito",
+      "other": "{count} artículos en el carrito"
+    },
+    "empty": "Tu carrito está vacío",
+    "emptyHint": "Explora el catálogo y agrega tus productos favoritos.",
+    "continue": "Seguir comprando",
+    "product": "Producto",
+    "quantity": "Cantidad",
+    "unitPrice": "Precio unitario",
+    "lineTotal": "Subtotal",
+    "subtotal": "Subtotal",
+    "shipping": "Envío",
+    "free": "Gratis",
+    "total": "Total",
+    "igv": "Incluye IGV (18 %): {amount}",
+    "summary": "Resumen del pedido",
+    "checkout": "Ir a pagar",
+    "remove": "Eliminar",
+    "update": "Actualizar",
+    "added": "«{name}» se agregó al carrito",
+    "updated": "Carrito actualizado",
+    "removed": "Producto eliminado del carrito",
+    "freeShippingHint": "Te faltan {amount} para obtener envío gratis",
+    "freeShippingReached": "¡Tienes envío gratis!",
+    "maxAvailable": "Máximo disponible: {count}",
+    "viewCart": "Ver carrito"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Completa tus datos para confirmar el pedido",
+    "contact": "Datos de contacto",
+    "fullName": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono celular",
+    "shippingAddress": "Dirección de envío",
+    "address": "Dirección",
+    "district": "Distrito",
+    "city": "Ciudad",
+    "reference": "Referencia (opcional)",
+    "payment": "Método de pago",
+    "methods": {
+      "card": "Tarjeta de crédito o débito",
+      "yape": "Yape / Plin",
+      "cash": "Pago contra entrega"
+    },
+    "cardNumber": "Número de tarjeta",
+    "cardHolder": "Titular de la tarjeta",
+    "expiry": "Vencimiento (MM/AA)",
+    "cvv": "CVV",
+    "yapePhone": "Celular asociado a Yape/Plin",
+    "cashNote": "Pagarás en efectivo al recibir tu pedido.",
+    "testCards": "Tarjetas de prueba: 4242 4242 4242 4242 (aprobada) · 4000 0000 0000 0002 (rechazada).",
+    "placeOrder": "Confirmar y pagar {amount}",
+    "processing": "Procesando pago…",
+    "simulated": "Pago simulado: no se realiza ningún cargo real.",
+    "errorsTitle": "Revisa los campos marcados",
+    "secureNote": "Nunca almacenamos el número completo de tu tarjeta."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "email": "Ingresa un correo válido",
+    "phone": "Ingresa un celular peruano de 9 dígitos",
+    "minLength": "Debe tener al menos {min} caracteres",
+    "maxLength": "Debe tener como máximo {max} caracteres",
+    "cardNumber": "Número de tarjeta inválido",
+    "expiry": "Fecha de vencimiento inválida o vencida",
+    "cvv": "CVV inválido",
+    "method": "Selecciona un método de pago válido",
+    "quantity": "Cantidad inválida"
+  },
+  "order": {
+    "title": "Pedido confirmado",
+    "thanks": "¡Gracias por tu compra, {name}!",
+    "number": "N.° de pedido",
+    "placedAt": "Fecha",
+    "summary": "Detalle del pedido",
+    "shippingTo": "Enviaremos tu pedido a",
+    "paymentMethod": "Método de pago",
+    "cardEnding": "terminada en {last4}",
+    "status": "Estado",
+    "statuses": {
+      "confirmed": "Confirmado"
+    },
+    "emailNotice": "Enviamos (simuladamente) la confirmación a {email}.",
+    "continue": "Seguir comprando"
+  },
+  "errors": {
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "La página que buscas no existe o fue movida.",
+    "serverTitle": "Algo salió mal",
+    "serverText": "Ocurrió un error inesperado. Intenta nuevamente en unos minutos.",
+    "backHome": "Volver al inicio",
+    "generic": "Ocurrió un error inesperado",
+    "notFound": "Recurso no encontrado",
+    "productNotFound": "El producto no existe",
+    "orderNotFound": "El pedido no existe",
+    "invalidRequest": "Solicitud inválida",
+    "stock": "No hay stock suficiente para «{name}» (disponible: {available})",
+    "emptyCart": "Tu carrito está vacío",
+    "declined": "El pago fue rechazado por el emisor (simulación). Usa otra tarjeta.",
+    "validation": "Revisa los datos ingresados",
+    "database": "Servicio no disponible temporalmente"
+  },
+  "toast": {
+    "close": "Cerrar notificación"
+  },
+  "iso": {
+    "verified": "Isomorfismo verificado: el navegador generó el mismo HTML (hash {hash}) sin volver a renderizar.",
+    "mismatch": "Diferencia detectada entre el HTML del servidor y del navegador"
+  },
+  "xss": {
+    "title": "Demostración XSS: JavaScript puro vs. Handlebars",
+    "intro": "El mismo fragmento (una reseña de usuario) se genera de dos formas con la misma entrada. Puedes editar la entrada y volver a ejecutar.",
+    "payload": "Entrada controlada por el usuario (comentario de la reseña)",
+    "author": "Autor",
+    "run": "Ejecutar demostración",
+    "caseA": "Caso A — JavaScript puro (innerHTML + template literal)",
+    "caseB": "Caso B — Handlebars ({{comment}} con escape automático)",
+    "source": "Código",
+    "output": "HTML generado",
+    "result": "Resultado renderizado",
+    "sandboxNote": "Aislado en un iframe con sandbox (origen opaco, sin acceso a cookies ni al DOM de la tienda).",
+    "explanationTitle": "¿Qué pasó?",
+    "explanationA": "innerHTML interpreta el texto del usuario como markup: la etiqueta <img> se crea y su atributo onerror ejecuta JavaScript.",
+    "explanationB": "Handlebars convierte < > & \" ' ` = en entidades HTML antes de insertarlas: el navegador muestra el texto, pero no crea ninguna etiqueta.",
+    "limitsTitle": "Límites del escape automático",
+    "limits": {
+      "triple": "La triple llave {{{valor}}} desactiva el escape: nunca se usa con datos de usuarios.",
+      "url": "Dentro de href/src, un valor \"javascript:…\" no contiene caracteres peligrosos: por eso existe el helper safeUrl.",
+      "script": "Dentro de <script>, <style> o de atributos de eventos (onclick) el escape HTML no basta: los datos se serializan con el helper json en un bloque application/json.",
+      "unquoted": "Los atributos sin comillas permiten romper el contexto: todas las plantillas usan atributos entre comillas.",
+      "safeString": "Un helper que devuelve SafeString debe escapar todo lo que interpola (ver ratingStars y stockBadge)."
+    }
+  }
 }

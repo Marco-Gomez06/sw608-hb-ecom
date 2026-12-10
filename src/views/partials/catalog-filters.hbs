@@ -1,0 +1,37 @@
+<form id="catalog-form" class="filters" action="/productos" method="get" data-catalog-form>
+  <h2 class="filters__title">{{> icon name="filter"}} {{t "catalog.filters"}}</h2>
+  <div class="field">
+    <label for="f-q">{{t "catalog.search"}}</label>
+    <input id="f-q" type="search" name="q" value="{{query.q}}" placeholder="{{t "catalog.searchPlaceholder"}}" maxlength="80">
+  </div>
+  <fieldset class="field">
+    <legend>{{t "catalog.category"}}</legend>
+    <label class="choice"><input type="radio" name="category" value=""{{#unless query.category}} checked{{/unless}}> {{t "catalog.allCategories"}}</label>
+    {{#each categories}}
+    <label class="choice"><input type="radio" name="category" value="{{slug}}"{{#if selected}} checked{{/if}}> {{icon}} {{name}} <span class="muted">({{count}})</span></label>
+    {{/each}}
+  </fieldset>
+  <fieldset class="field">
+    <legend>{{t "catalog.price" currency=@root.currency}}</legend>
+    <div class="field__row">
+      <label class="visually-hidden" for="f-min">{{t "catalog.min"}}</label>
+      <input id="f-min" type="number" name="minPrice" min="0" step="1" inputmode="numeric" value="{{query.minPrice}}" placeholder="{{t "catalog.min"}}">
+      <span aria-hidden="true">–</span>
+      <label class="visually-hidden" for="f-max">{{t "catalog.max"}}</label>
+      <input id="f-max" type="number" name="maxPrice" min="0" step="1" inputmode="numeric" value="{{query.maxPrice}}" placeholder="{{t "catalog.max"}}">
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="f-rating">{{t "catalog.rating"}}</label>
+    <select id="f-rating" name="minRating">
+      <option value="">{{t "catalog.ratingAny"}}</option>
+      {{#each ratingOptions}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{t "catalog.ratingMin" value=value}}</option>{{/each}}
+    </select>
+  </div>
+  <label class="choice"><input type="checkbox" name="inStock" value="1"{{#if query.inStock}} checked{{/if}}> {{t "catalog.inStock"}}</label>
+  <input type="hidden" name="sort" value="{{query.sort}}" data-sort-mirror>
+  <div class="filters__actions">
+    <button class="btn btn--primary btn--block" type="submit">{{t "catalog.apply"}}</button>
+    <a class="btn btn--link" href="/productos" data-catalog-link>{{t "catalog.clear"}}</a>
+  </div>
+</form>

@@ -1,0 +1,5 @@
+<div class="field{{#if (lookup errors name)}} field--error{{/if}}{{#if wide}} field--wide{{/if}}">
+  <label for="co-{{name}}">{{t labelKey}}</label>
+  <input id="co-{{name}}" name="{{name}}" type="{{#if type}}{{type}}{{else}}text{{/if}}" value="{{#unless secret}}{{lookup values name}}{{/unless}}"{{#if autocomplete}} autocomplete="{{autocomplete}}"{{/if}}{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if inputmode}} inputmode="{{inputmode}}"{{/if}}{{#if maxlength}} maxlength="{{maxlength}}"{{/if}}{{#if required}} required{{/if}}{{#if (lookup errors name)}} aria-invalid="true" aria-describedby="co-{{name}}-error"{{/if}}>
+  {{#if (lookup errors name)}}<p class="field__error" id="co-{{name}}-error">{{lookup errors name}}</p>{{/if}}
+</div>

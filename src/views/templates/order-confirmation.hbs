@@ -1,2 +1,37 @@
-<h1>{{t "order.thanks"}}</h1>
-<p>{{t "order.number"}}: {{order.number}}</p>
+{{#with order}}
+<section class="container confirmation">
+  <div class="confirmation__hero">
+    <div class="confirmation__check" aria-hidden="true">{{> icon name="check"}}</div>
+    <h1>{{t "order.thanks" name=customer.fullName}}</h1>
+    <p class="muted">{{t "order.emailNotice" email=customer.email}}</p>
+  </div>
+  <dl class="confirmation__facts">
+    <div><dt>{{t "order.number"}}</dt><dd class="mono" data-order-number>{{number}}</dd></div>
+    <div><dt>{{t "order.placedAt"}}</dt><dd><time datetime="{{createdAt}}">{{formatDate createdAt}}</time></dd></div>
+    <div><dt>{{t "order.status"}}</dt><dd><span class="badge badge--ok">{{t (concat "order.statuses." status)}}</span></dd></div>
+    <div><dt>{{t "order.paymentMethod"}}</dt><dd>{{t (concat "checkout.methods." payment.method)}}{{#if payment.last4}} {{t "order.cardEnding" last4=payment.last4}}{{/if}}</dd></div>
+  </dl>
+  <div class="confirmation__grid">
+    <section class="panel">
+      <h2 class="panel__title">{{t "order.summary"}}</h2>
+      {{> order-items}}
+      <dl class="summary__rows">
+        <div><dt>{{t "cart.subtotal"}}</dt><dd>{{formatCurrency subtotal currency}}</dd></div>
+        <div><dt>{{t "cart.shipping"}}</dt><dd>{{#if shipping}}{{formatCurrency shipping currency}}{{else}}{{t "cart.free"}}{{/if}}</dd></div>
+        <div class="summary__total"><dt>{{t "cart.total"}}</dt><dd>{{formatCurrency total currency}}</dd></div>
+      </dl>
+    </section>
+    <section class="panel">
+      <h2 class="panel__title">{{t "order.shippingTo"}}</h2>
+      <address>
+        <strong>{{customer.fullName}}</strong><br>
+        {{shippingAddress.address}}<br>
+        {{shippingAddress.district}}, {{shippingAddress.city}}<br>
+        {{#if shippingAddress.reference}}<span class="muted">{{shippingAddress.reference}}</span><br>{{/if}}
+        {{customer.phone}}
+      </address>
+    </section>
+  </div>
+  <p class="center"><a class="btn btn--primary" href="/productos">{{t "order.continue"}}</a></p>
+</section>
+{{/with}}
