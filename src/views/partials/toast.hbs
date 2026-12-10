@@ -1,0 +1,6 @@
+<div class="toast toast--{{type}}" role="status">
+  {{#if (eq type "success")}}{{> icon name="check"}}{{/if}}
+  <p class="toast__text">{{text}}</p>
+  {{#if action}}<a class="toast__action" href="{{safeUrl action.url}}">{{t action.labelKey}}</a>{{/if}}
+  <button class="toast__close" type="button" data-action="dismiss-toast" aria-label="{{t "toast.close"}}">×</button>
+</div>

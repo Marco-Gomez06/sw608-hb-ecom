@@ -1,0 +1,14 @@
+<div class="results__bar">
+  <p class="results__count" aria-live="polite"><strong>{{t "catalog.results" count=total}}</strong>{{#if query.q}} {{t "catalog.resultsFor" query=query.q}}{{/if}}</p>
+  <label class="results__sort">{{t "catalog.sort"}}
+    <select name="sort" data-sort-select>
+      {{#each sortOptions}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{t labelKey}}</option>{{/each}}
+    </select>
+  </label>
+</div>
+{{#if products.length}}
+{{> product-grid products=products}}
+{{else}}
+{{> empty-state icon="🔍" titleKey="catalog.empty" hintKey="catalog.emptyHint" url="/productos" ctaKey="catalog.clear"}}
+{{/if}}
+{{#if pagination}}{{> pagination pagination}}{{/if}}

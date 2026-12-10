@@ -1,0 +1,10 @@
+<section class="container catalog">
+  <header class="page-head">
+    <h1>{{t "catalog.title"}}</h1>
+    <p class="muted">{{t "catalog.subtitle"}}</p>
+  </header>
+  <div class="catalog__layout">
+    <div class="filters-region" data-region="catalog-filters">{{> catalog-filters catalog}}</div>
+    <div class="results" data-region="catalog-results" aria-busy="false">{{> catalog-results catalog}}</div>
+  </div>
+</section>

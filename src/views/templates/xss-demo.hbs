@@ -1,0 +1,44 @@
+<section class="container xss">
+  <header class="page-head">
+    <h1>{{t "xss.title"}}</h1>
+    <p class="muted">{{t "xss.intro"}}</p>
+  </header>
+  <form class="panel xss__form" action="/demo/xss" method="get">
+    <div class="fields">
+      <div class="field"><label for="xss-author">{{t "xss.author"}}</label><input id="xss-author" name="author" value="{{review.author}}" maxlength="80"></div>
+      <div class="field field--wide"><label for="xss-payload">{{t "xss.payload"}}</label><textarea id="xss-payload" name="payload" rows="3" maxlength="500">{{review.comment}}</textarea></div>
+    </div>
+    <button class="btn btn--primary" type="submit">{{t "xss.run"}}</button>
+  </form>
+  <div class="xss__grid">
+    <section class="panel xss__case xss__case--bad">
+      <h2 class="panel__title">{{t "xss.caseA"}}</h2>
+      <h3>{{t "xss.source"}}</h3>
+      <pre class="code"><code>{{jsSource}}</code></pre>
+      <h3>{{t "xss.result"}}</h3>
+      <iframe class="xss__frame" src="{{iframeUrl}}" sandbox="allow-scripts" title="{{t "xss.caseA"}}" referrerpolicy="no-referrer"></iframe>
+      <p class="muted small">{{t "xss.sandboxNote"}}</p>
+      <p>{{t "xss.explanationA"}}</p>
+    </section>
+    <section class="panel xss__case xss__case--good">
+      <h2 class="panel__title">{{t "xss.caseB"}}</h2>
+      <h3>{{t "xss.source"}}</h3>
+      <pre class="code"><code>{{handlebarsSource}}</code></pre>
+      <h3>{{t "xss.output"}}</h3>
+      <pre class="code code--out"><code>{{fragmentHtml}}</code></pre>
+      <h3>{{t "xss.result"}}</h3>
+      <ul class="xss__render" data-xss-safe>{{> xss-review}}</ul>
+      <p>{{t "xss.explanationB"}}</p>
+    </section>
+  </div>
+  <section class="panel">
+    <h2 class="panel__title">{{t "xss.limitsTitle"}}</h2>
+    <ul class="limits">
+      <li>{{t "xss.limits.triple"}}</li>
+      <li>{{t "xss.limits.url"}}</li>
+      <li>{{t "xss.limits.script"}}</li>
+      <li>{{t "xss.limits.unquoted"}}</li>
+      <li>{{t "xss.limits.safeString"}}</li>
+    </ul>
+  </section>
+</section>

@@ -1,0 +1,63 @@
+{{#with product}}
+<article class="container product">
+  <div class="product__gallery" data-gallery>
+    <div class="gallery__main">
+      <img src="{{image}}" alt="{{name}}" width="720" height="720" data-gallery-main>
+      {{#if discount}}<span class="tag tag--sale">-{{discount}}%</span>{{else if isNew}}<span class="tag tag--new">{{t "product.new"}}</span>{{/if}}
+    </div>
+    <ul class="gallery__thumbs" aria-label="{{t "product.gallery"}}">
+      {{#each images}}<li><button class="gallery__thumb{{#if active}} is-active{{/if}}" type="button" data-gallery-thumb="{{src}}" aria-label="{{t "product.showImage" n=n}}"{{#if active}} aria-pressed="true"{{else}} aria-pressed="false"{{/if}}><img src="{{src}}" alt="" width="88" height="88" loading="lazy"></button></li>{{/each}}
+    </ul>
+  </div>
+
+  <div class="product__info">
+    {{#if category}}<p class="eyebrow"><a href="{{category.url}}">{{category.name}}</a> · {{brand}}</p>{{/if}}
+    <h1 class="product__title">{{name}}</h1>
+    <div class="product__rating">{{ratingStars rating}} <span>{{rating}}</span> <a class="muted" href="#reviews">{{t "product.ratingCount" count=ratingCount}}</a></div>
+    {{> price large=true}}
+    <p class="muted small">{{t "product.taxIncluded"}}</p>
+    <div class="product__stock">{{stockBadge stock}} <span class="muted small">{{t "product.sku"}}: {{sku}} · {{t "product.addedOn" when=(relativeDate createdAt)}}</span></div>
+
+    {{#if inStock}}
+    <form class="buy" action="/carrito/items" method="post" data-add-to-cart>
+      <input type="hidden" name="productId" value="{{id}}">
+      <input type="hidden" name="slug" value="{{slug}}">
+      <label for="buy-qty">{{t "product.quantity"}}</label>
+      <div class="buy__row">
+        {{> quantity id="buy-qty" value=1 min=1 max=maxQty}}
+        <button class="btn btn--primary btn--lg" type="submit" data-label-busy="{{t "product.adding"}}">{{> icon name="cart"}}<span>{{t "product.add"}}</span></button>
+      </div>
+    </form>
+    {{else}}
+    <p class="alert alert--info">{{t "product.unavailable"}}</p>
+    {{/if}}
+
+    <section class="product__section">
+      <h2>{{t "product.description"}}</h2>
+      <p>{{description}}</p>
+    </section>
+    {{#if features.length}}
+    <section class="product__section">
+      <h2>{{t "product.features"}}</h2>
+      <ul class="features">{{#each features}}<li>{{> icon name="check"}}<span>{{this}}</span></li>{{/each}}</ul>
+    </section>
+    {{/if}}
+  </div>
+</article>
+
+<section class="container section" id="reviews">
+  <div class="section__head"><h2>{{t "product.reviews"}} <span class="muted">({{reviews.length}})</span></h2></div>
+  {{#if reviews.length}}
+  <ul class="reviews">{{#each reviews}}{{> review}}{{/each}}</ul>
+  {{else}}
+  <p class="muted">{{t "product.noReviews"}}</p>
+  {{/if}}
+</section>
+
+{{#if related.length}}
+<section class="container section">
+  <div class="section__head"><h2>{{t "product.related"}}</h2></div>
+  {{> product-grid products=related compact=true}}
+</section>
+{{/if}}
+{{/with}}

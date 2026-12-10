@@ -1,0 +1,3 @@
+<div class="switcher" role="group" aria-label="{{t labelKey}}">
+  {{#each options}}<a class="switcher__opt{{#if active}} is-active{{/if}}" href="{{url}}" hreflang="{{code}}" title="{{label}}"{{#if active}} aria-current="true"{{/if}}>{{#if short}}{{short}}{{else}}{{code}}{{/if}}</a>{{/each}}
+</div>

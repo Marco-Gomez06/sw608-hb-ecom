@@ -1,0 +1,5 @@
+<nav class="breadcrumbs container" aria-label="{{t "breadcrumbs.label"}}">
+  <ol>
+    {{#each items}}<li>{{#if url}}<a href="{{safeUrl url}}">{{#if labelKey}}{{t labelKey}}{{else}}{{label}}{{/if}}</a>{{else}}<span aria-current="page">{{#if labelKey}}{{t labelKey}}{{else}}{{label}}{{/if}}</span>{{/if}}</li>{{/each}}
+  </ol>
+</nav>

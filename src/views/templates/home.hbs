@@ -1,0 +1,36 @@
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{{t "home.eyebrow"}}</p>
+      <h1 class="hero__title">{{t "home.heroTitle"}}</h1>
+      <p class="hero__subtitle">{{t "home.heroSubtitle"}}</p>
+      <a class="btn btn--primary btn--lg" href="/productos">{{t "home.heroCta"}} →</a>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      {{#each featured}}{{#if (eq @index 0)}}<img class="hero__img hero__img--a" src="{{image}}" alt="" width="480" height="480">{{/if}}{{#if (eq @index 1)}}<img class="hero__img hero__img--b" src="{{image}}" alt="" width="480" height="480">{{/if}}{{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="container benefits" aria-label="{{t "home.benefits.shippingTitle"}}">
+  <div class="benefit">{{> icon name="truck"}}<div><strong>{{t "home.benefits.shippingTitle"}}</strong><p class="muted small">{{t "home.benefits.shippingText" amount=(formatCurrency freeShippingFrom)}}</p></div></div>
+  <div class="benefit">{{> icon name="return"}}<div><strong>{{t "home.benefits.returnsTitle"}}</strong><p class="muted small">{{t "home.benefits.returnsText"}}</p></div></div>
+  <div class="benefit">{{> icon name="shield"}}<div><strong>{{t "home.benefits.secureTitle"}}</strong><p class="muted small">{{t "home.benefits.secureText"}}</p></div></div>
+</section>
+
+<section class="container section">
+  <div class="section__head"><h2>{{t "home.categories"}}</h2></div>
+  <ul class="categories">
+    {{#each categories}}<li><a class="category" href="{{url}}"><span class="category__icon" aria-hidden="true">{{icon}}</span><span>{{name}}</span></a></li>{{/each}}
+  </ul>
+</section>
+
+<section class="container section">
+  <div class="section__head"><h2>{{t "home.featured"}}</h2><a class="btn btn--link" href="/productos">{{t "home.viewAll"}} →</a></div>
+  {{> product-grid products=featured compact=true}}
+</section>
+
+<section class="container section">
+  <div class="section__head"><h2>{{t "home.newArrivals"}}</h2><a class="btn btn--link" href="/productos?sort=newest">{{t "home.viewAll"}} →</a></div>
+  {{> product-grid products=newest compact=true}}
+</section>

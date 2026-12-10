@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if title}}{{title}} · {{else if titleKey}}{{t titleKey}} · {{/if}}{{t "app.title"}}</title>
+  <meta name="description" content="{{t "app.tagline"}}">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="page page--{{page}}">
+  <a class="skip-link" href="#main">{{t "nav.skip"}}</a>
+  {{> header}}
+  <main id="main" class="main" tabindex="-1">
+    {{#if breadcrumbs}}{{> breadcrumbs items=breadcrumbs}}{{/if}}
+    {{#if alert}}<div class="container">{{> alert alert}}</div>{{/if}}
+    {{{body}}}
+  </main>
+  {{> footer}}
+  <div class="toasts" data-region="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script id="__STATE__" type="application/json">{{{json state}}}</script>
+</body>
+</html>
