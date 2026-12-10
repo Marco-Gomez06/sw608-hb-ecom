@@ -117,28 +117,28 @@
 
 ## 5.4 Requisitos funcionales por módulo
 
-### Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — [APELLIDO]
+### Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — Gomez
 
 - RF-M1-01 Arquitectura de plantillas en 3 niveles (1 layout, 22 partials, 9 templates).
 - RF-M1-02 Diez helpers registrados en un único módulo compartido (6 exigidos + `formatDate`, `safeUrl`, `eq`, `concat`, `json`).
 - RF-M1-03 Precompilación en build con manifiesto; sin compilación en runtime.
 - RF-M1-04 Demostración XSS reproducible (página, script y pruebas).
 
-### Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — [APELLIDO]
+### Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — Muñoz
 
 - RF-M2-01 Bundle del navegador con el runtime, las plantillas precompiladas, helpers e i18n compartidos.
 - RF-M2-02 Activación sin re-render inicial y actualización de regiones con partials.
 - RF-M2-03 Verificación isomórfica `?iso=1` (hash y DOM).
 - RF-M2-04 i18n es/en con diccionarios JSON, detección, selector y persistencia; claves faltantes visibles.
 
-### Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — [APELLIDO]
+### Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — Ramirez
 
 - RF-M3-01 Modelos Mongoose `Category`, `Product`, `Cart`, `Order` con validaciones e índices.
 - RF-M3-02 Catálogo con búsqueda, filtros (categoría, precio, rating, stock), orden y paginación.
 - RF-M3-03 Ficha de producto con galería, características, reseñas y relacionados.
 - RF-M3-04 Dataset semilla de 6 categorías y 36 productos bilingües.
 
-### Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — [APELLIDO]
+### Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — Zuñiga
 
 - RF-M4-01 Carrito persistente con validación de stock (API JSON y formularios sin JS).
 - RF-M4-02 Checkout simulado con validaciones, pago simulado, reserva atómica de stock y orden persistida.
@@ -163,22 +163,22 @@
 
 ## 5.6 Atributos de calidad (escenarios)
 
-### Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — [APELLIDO]
+### Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — Gomez
 
 - **Seguridad**: dado un comentario con `<img onerror>`, cuando se muestra en la ficha, el navegador no crea la etiqueta (escape automático + CSP `script-src 'self'`).
 - **Mantenibilidad**: cambiar la tarjeta de producto requiere editar un solo archivo `.hbs`.
 
-### Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — [APELLIDO]
+### Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — Muñoz
 
 - **Rendimiento percibido**: el HTML inicial llega completo; el arranque del cliente produce 0 mutaciones del DOM (sin parpadeo).
 - **Consistencia**: para el mismo view model, servidor y navegador generan HTML idéntico (40 casos de prueba).
 
-### Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — [APELLIDO]
+### Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — Ramirez
 
 - **Rendimiento**: consultas con índices en `category`, `price`, `rating`, `createdAt` y `featured`.
 - **Robustez**: parámetros de consulta inválidos se descartan (no se inyectan en MongoDB).
 
-### Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — [APELLIDO]
+### Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — Zuñiga
 
 - **Integridad**: el stock nunca queda negativo (decremento condicional atómico + reversión).
 - **Calidad**: cobertura ≥ 60 % del módulo crítico (medida: ver §9.6).

@@ -1,21 +1,21 @@
 # 6. Arquitectura — Modelo C4
 
-## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — [APELLIDO]
+## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — Gomez
 
 Componentes: `src/views/**` (32 unidades .hbs), `src/shared/helpers/**`, `scripts/build-templates.js`,
 `demo-xss/`. Salida: `build/templates.precompiled.js` (módulo CommonJS `function (hb) → { layouts, partials, templates }`).
 
-## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — [APELLIDO]
+## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — Muñoz
 
 Componentes: `src/shared/render.js` (renderer compartido), `src/shared/i18n.js` + `src/locales/*.json`,
 `src/client/**`, `scripts/build-client.js` (esbuild → `public/js/app.js`).
 
-## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — [APELLIDO]
+## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — Ramirez
 
 Componentes: `src/server/{config,models,repositories}`, `services/catalogService.js`,
 `presenters/`, `controllers/`, `routes/`, `scripts/seed.js`.
 
-## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — [APELLIDO]
+## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — Zuñiga
 
 Componentes: `services/{cartService,checkoutService,pricingService}.js`, `middleware/cartId.js`,
 `tests/**`, `.github/workflows/ci.yml`.

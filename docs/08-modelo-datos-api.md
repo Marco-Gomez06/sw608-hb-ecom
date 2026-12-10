@@ -1,18 +1,18 @@
 # 8. Modelo de Datos y Diseño de API
 
-## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — [APELLIDO]
+## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — Gomez
 
 No define colecciones. Consume *view models* (ver "Contratos de vista" abajo).
 
-## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — [APELLIDO]
+## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — Muñoz
 
 Consume `GET /api/products`, `GET /api/cart` y las rutas de carrito; todas devuelven `{ data, meta: { lang, currency, now } }`.
 
-## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — [APELLIDO]
+## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — Ramirez
 
 Colecciones `categories` y `products`; endpoints `GET /api/products`, `GET /api/products/:slug`.
 
-## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — [APELLIDO]
+## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — Zuñiga
 
 Colecciones `carts` y `orders`; endpoints `/api/cart*` y `POST /api/checkout`.
 

@@ -28,13 +28,13 @@ src/client/main.js ── scripts/build-client.js (esbuild, IIFE) ──▶ publ
 - Los artefactos (`build/`, `public/js/app.js`) no se versionan: se regeneran en `npm run build`,
   en `npm test` (`pretest`) y en el `Dockerfile`.
 
-## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — [APELLIDO]
+## Módulo 1 / Integrante 1 (M1 · Núcleo DSL) — Gomez
 
 - 3 niveles: `layouts/main.hbs`; 22 partials (`header`, `footer`, `switcher`, `cart-badge`, `breadcrumbs`, `alert`, `toast`, `empty-state`, `icon`, `price`, `product-card`, `product-grid`, `catalog-filters`, `catalog-results`, `pagination`, `review`, `quantity`, `cart-content`, `cart-summary`, `field`, `order-items`, `xss-review`); 9 templates.
 - 10 helpers en `src/shared/helpers/`: `formatCurrency`, `relativeDate`, `ratingStars`, `truncateSafe`, `stockBadge`, `t` (exigidos) + `formatDate`, `safeUrl`, `eq`, `concat`, `json`.
 - Precompilación: `scripts/build-templates.js`. Demo XSS: `/demo/xss`, `demo-xss/`.
 
-## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — [APELLIDO]
+## Módulo 2 / Integrante 2 (M2 · Isomorfismo + i18n) — Muñoz
 
 - `src/shared/render.js`: `createRenderer({ Handlebars, precompiled, i18n })` → `render`, `renderPartial`, `renderPage`.
 - `src/client/`: `main.js` (arranque sin re-render, mide mutaciones), `catalog.js` (filtros/orden/paginación/historial), `cart.js` (agregar/actualizar/eliminar), `product.js` (galería, cantidad, envío de checkout), `ui.js` (regiones, toasts, API), `isoCheck.js` (`?iso=1`).
@@ -52,14 +52,14 @@ src/client/main.js ── scripts/build-client.js (esbuild, IIFE) ──▶ publ
 - **Automática (Node)**: `tests/unit/isomorphism.test.js` ejecuta el bundle real `public/js/app.js` en un contexto `vm` aislado y compara, para 40 combinaciones (10 plantillas × es/en × PEN/USD), el HTML del navegador con el del servidor: **idéntico byte a byte** y mismo hash.
 - **En el navegador**: `/productos?iso=1` o `/carrito?iso=1`. El servidor envía el contexto de la región y el hash FNV-1a del HTML que generó; el navegador ejecuta la misma plantilla, compara hash y DOM y muestra un aviso ("Isomorfismo verificado…"), sin reemplazar nada. Resultado en `window.HBECOM.isoCheck`.
 
-## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — [APELLIDO]
+## Módulo 3 / Integrante 3 (M3 · Backend + datos + catálogo) — Ramirez
 
 - Modelos: `Category`, `Product` (reseñas embebidas, textos `{es,en}`), `Cart`, `Order`.
 - Repositorios: consultas encapsuladas (`search`, `findRelated`, `countByCategory`, `decrementStock` atómico).
 - Servicios: `catalogService` (normaliza la query, convierte rangos de precio a PEN), `pricingService`.
 - Presenters: view models por idioma/moneda. Seed: `scripts/seed.js` + `scripts/data/catalog.js`.
 
-## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — [APELLIDO]
+## Módulo 4 / Integrante 4 (M4 · Carrito + checkout + calidad) — Zuñiga
 
 - `cartService` (agregar/actualizar/eliminar con stock), `checkoutService` (validación, Luhn, vencimiento, pago simulado, número de pedido, reserva con compensación, persistencia).
 - Rutas HTML para uso sin JavaScript y API JSON.
