@@ -98,6 +98,8 @@ mismo módulo compartido cubierto arriba.
 
 **CI**: `.github/workflows/ci.yml` ejecuta `npm ci → lint → build → test` en cada push/PR.
 
+**Dependencias**: `npm audit --omit=dev` → 0 vulnerabilidades (Mongoose 9 / driver MongoDB 7.9). Quedan avisos moderados solo en herramientas de desarrollo (cadena de Jest).
+
 ## 9.7 Despliegue (URL pública / contenedor)
 
 Contenedor: `Dockerfile` (build minificado y `npm prune --omit=dev`) y `docker-compose.yml`

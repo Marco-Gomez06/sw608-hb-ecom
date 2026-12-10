@@ -5,7 +5,7 @@ module.exports = {
   saveItems: (cartId, items) => Cart.findOneAndUpdate(
     { cartId },
     { $set: { items } },
-    { upsert: true, new: true, runValidators: true, lean: true },
+    { upsert: true, returnDocument: 'after', runValidators: true, lean: true },
   ),
   clear: (cartId) => Cart.updateOne({ cartId }, { $set: { items: [] } }),
 };

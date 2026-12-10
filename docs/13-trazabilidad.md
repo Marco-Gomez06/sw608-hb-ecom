@@ -45,8 +45,7 @@ MongoDB real.
 | Especificación de requisitos completa | `docs/05-requisitos.md` |
 | CI | `.github/workflows/ci.yml` (lint → build → test) |
 
-**Nota sobre el entregable 7.** La rúbrica evalúa commits sustantivos de cada integrante. Este
-trabajo se integró en una rama de feature con un PR; los integrantes deben completar
-`docs/00-grupo.md` y `docs/11-contribucion-lecciones.md` y aportar sus propios commits (por
-ejemplo, revisiones, ampliación de pruebas o documentación de su módulo). No se registraron
-commits a nombre de otras personas.
+**Nota sobre el entregable 7.** La rúbrica evalúa commits sustantivos de cada integrante. Los
+integrantes deben completar `docs/00-grupo.md` y `docs/11-contribucion-lecciones.md` y aportar
+sus propios commits por módulo (ramas `feature/*` y PRs). No se registraron commits a nombre de
+otras personas.
