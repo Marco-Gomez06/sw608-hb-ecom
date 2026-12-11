@@ -16,7 +16,7 @@ git log origin/dev --no-merges --format='%an | %ad | %s' --date=short
 |---|---|---|---|
 | Gomez | M1 · Núcleo DSL | _pendiente_ | _pendiente_ |
 | Muñoz | M2 · Isomorfismo + i18n | _pendiente_ | _pendiente_ |
-| Ramirez | M3 · Backend + datos + catálogo | _pendiente_ | _pendiente_ |
+| Ramirez | M3 · Backend + datos + catálogo | 6 | PR #3 (`04512af`: datos semilla, estilos CSS, imágenes SVG y demo XSS); `feature/m3-health` (endpoint `GET /health`, pruebas de `/health` y casos borde de catálogo, OpenAPI y `docs/11`) |
 | Zuñiga | M4 · Carrito + checkout + calidad | _pendiente_ | _pendiente_ |
 
 ## 11.2 Ramas y PRs
@@ -32,6 +32,7 @@ Estado al 2026-12-11 (`git branch -r`, `git log origin/dev --merges`):
 | `feature/hb-ecom-integral` | Gomez | _#_ | _pendiente_ | Al día con `dev`; PR hacia `dev` pendiente |
 | `feature/m2-i18n-check` | Muñoz | _#_ | _pendiente_ | Por crear |
 | `feature/m3-despliegue` | Ramirez | _#_ | _pendiente_ | Por crear |
+| `feature/m3-health` | Ramirez | _pendiente_ | Zuñiga | Lista para PR hacia `dev` |
 | `feature/m4-ci-concurrencia` | Zuñiga | _#_ | _pendiente_ | Por crear |
 
 ## 11.3 Lecciones aprendidas
@@ -99,6 +100,10 @@ Cada integrante escribe las suyas, en sus palabras y en su propio commit
 - **Un seed reproducible ahorra horas.** El dataset bilingüe y las imágenes SVG generadas en local
   hacen que cualquiera levante la tienda sin Internet ni datos externos; lo que haría distinto es
   versionar el seed junto con los cambios de esquema desde el primer modelo.
+- **Un endpoint `/health` debe ser ligero y probarse también en fallo.** En `GET /health` solo
+  se consulta `mongoose.connection.readyState` sin ejecutar queries para no cargar la base de datos.
+  Al probar el caso `503`, `readyState` resultó no configurable en el prototipo de Mongoose, por lo
+  que se sobrescribió en la instancia durante la prueba y se restauró en `finally`.
 
 ### Zuñiga (M4 · Carrito + checkout + calidad)
 
