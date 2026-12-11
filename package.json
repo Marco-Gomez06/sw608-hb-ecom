@@ -19,6 +19,7 @@
     "test:unit": "jest tests/unit",
     "test:integration": "jest tests/integration --runInBand",
     "lint": "eslint src tests scripts demo-xss api",
+    "i18n:check": "node scripts/check-locales.js",
     "test:e2e": "node tests/e2e/browser.e2e.js"
   },
   "dependencies": {
