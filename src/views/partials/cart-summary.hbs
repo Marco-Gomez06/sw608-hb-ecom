@@ -1,0 +1,12 @@
+<aside class="summary" aria-labelledby="summary-title">
+  <h2 id="summary-title" class="summary__title">{{t "cart.summary"}}</h2>
+  <dl class="summary__rows">
+    <div><dt>{{t "cart.subtotal"}} ({{count}})</dt><dd>{{formatCurrency subtotal}}</dd></div>
+    <div><dt>{{t "cart.shipping"}}</dt><dd>{{#if freeShipping}}<span class="text-success">{{t "cart.free"}}</span>{{else}}{{formatCurrency shipping}}{{/if}}</dd></div>
+    <div class="summary__total"><dt>{{t "cart.total"}}</dt><dd>{{formatCurrency total}}</dd></div>
+  </dl>
+  <p class="muted small">{{t "cart.igv" amount=(formatCurrency igv)}}</p>
+  {{#if missingForFreeShipping}}<p class="hint">{{> icon name="truck"}} {{t "cart.freeShippingHint" amount=(formatCurrency missingForFreeShipping)}}</p>{{else if freeShipping}}<p class="hint hint--ok">{{> icon name="truck"}} {{t "cart.freeShippingReached"}}</p>{{/if}}
+  {{#if showCheckout}}<a class="btn btn--primary btn--block btn--lg" href="/checkout">{{t "cart.checkout"}}</a>{{/if}}
+  <a class="btn btn--link btn--block" href="/productos">{{t "cart.continue"}}</a>
+</aside>

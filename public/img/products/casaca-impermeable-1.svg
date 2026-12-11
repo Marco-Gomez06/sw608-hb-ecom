@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg" gradientTransform="rotate(135 .5 .5)"><stop offset="0" stop-color="#f9a8d4" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="28" stdDeviation="26" flood-color="#be185d" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="610" cy="170" r="120" fill="#be185d" opacity=".12"/>
+  <circle cx="150" cy="650" r="90" fill="#f9a8d4" opacity=".35"/>
+  <circle cx="400" cy="400" r="270" fill="url(#glow)"/>
+  <ellipse cx="400" cy="660" rx="190" ry="26" fill="#be185d" opacity=".18"/>
+  <g filter="url(#sh)" transform="translate(400 430) rotate(-8) scale(1)">
+    <text x="0" y="0" font-size="320" text-anchor="middle" dominant-baseline="middle" font-family="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif">🧥</text>
+  </g>
+</svg>

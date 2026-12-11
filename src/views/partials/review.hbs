@@ -1,1 +1,10 @@
-<li class="review"><strong>{{author}}</strong> {{{stars rating}}} <span>{{timeAgo createdAt}}</span><p>{{comment}}</p></li>
+<li class="review">
+  <div class="review__head">
+    <span class="review__avatar" aria-hidden="true">{{truncateSafe author 1}}</span>
+    <div>
+      <strong class="review__author">{{author}}</strong>
+      <div class="review__meta">{{ratingStars rating}} <time datetime="{{createdAt}}">{{relativeDate createdAt}}</time></div>
+    </div>
+  </div>
+  <p class="review__comment">{{comment}}</p>
+</li>

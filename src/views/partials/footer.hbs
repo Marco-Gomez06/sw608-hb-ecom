@@ -1,1 +1,18 @@
-<footer class="footer"><small>{{t "footer.rights"}}</small></footer>
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="logo logo--footer"><span class="logo__mark">hb</span><span class="logo__text">HB-ECOM</span></p>
+      <p class="muted">{{t "app.tagline"}}</p>
+    </div>
+    <div>
+      <p>{{t "footer.about"}}</p>
+      <p class="muted">{{t "footer.built"}} {{t "footer.simulated"}}</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="/productos">{{t "nav.catalog"}}</a></li>
+      <li><a href="/carrito">{{t "nav.cart"}}</a></li>
+      <li><a href="/demo/xss">{{t "footer.demoXss"}}</a></li>
+    </ul>
+  </div>
+  <p class="footer__bottom">{{t "footer.rights"}}</p>
+</footer>

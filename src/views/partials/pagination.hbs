@@ -1,0 +1,7 @@
+<nav class="pagination" aria-label="{{t "pagination.label"}}">
+  {{#if prev}}<a class="pagination__link" href="{{prev}}" rel="prev" data-catalog-link>← {{t "pagination.prev"}}</a>{{else}}<span class="pagination__link is-disabled" aria-hidden="true">← {{t "pagination.prev"}}</span>{{/if}}
+  <ol class="pagination__pages">
+    {{#each items}}<li>{{#if gap}}<span class="pagination__gap">…</span>{{else if current}}<span class="pagination__page is-current" aria-current="page">{{n}}</span>{{else}}<a class="pagination__page" href="{{url}}" data-catalog-link aria-label="{{t "pagination.page" page=n pages=../pages}}">{{n}}</a>{{/if}}</li>{{/each}}
+  </ol>
+  {{#if next}}<a class="pagination__link" href="{{next}}" rel="next" data-catalog-link>{{t "pagination.next"}} →</a>{{else}}<span class="pagination__link is-disabled" aria-hidden="true">{{t "pagination.next"}} →</span>{{/if}}
+</nav>

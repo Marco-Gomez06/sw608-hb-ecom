@@ -1,0 +1,6 @@
+<section class="container error-page">
+  <p class="error-page__code">404</p>
+  <h1>{{t "errors.notFoundTitle"}}</h1>
+  <p class="muted">{{#if error.message}}{{error.message}}{{else}}{{t "errors.notFoundText"}}{{/if}}</p>
+  <a class="btn btn--primary" href="/">{{t "errors.backHome"}}</a>
+</section>

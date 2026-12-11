@@ -1,11 +1,264 @@
 {
-  "app": { "title": "HB-ECOM Store" },
-  "nav": { "catalog": "Catalog", "cart": "Cart" },
-  "footer": { "rights": "SW608 · UNI · 2026-II" },
-  "home": { "title": "Featured" },
-  "catalog": { "title": "Catalog", "empty": "No results" },
-  "product": { "add": "Add to cart", "reviews": "Reviews" },
-  "cart": { "title": "Your cart", "empty": "Your cart is empty", "total": "Total", "checkout": "Checkout" },
-  "checkout": { "title": "Checkout", "fullName": "Full name", "address": "Address", "pay": "Pay (simulated)" },
-  "order": { "thanks": "Thanks for your purchase!", "number": "Order no." }
+  "app": {
+    "title": "HB-ECOM Store",
+    "tagline": "Tech, home and lifestyle with shipping across Peru"
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "cart": "Cart",
+    "language": "Language",
+    "currency": "Currency",
+    "skip": "Skip to content",
+    "menu": "Main menu",
+    "search": "Search products"
+  },
+  "footer": {
+    "about": "SW608 academic project · Domain-Specific Languages · UNI",
+    "rights": "SW608 · UNI · 2026-II",
+    "built": "Every view is generated with precompiled Handlebars templates.",
+    "demoXss": "XSS demo",
+    "simulated": "Demo store: payments are simulated."
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "home": {
+    "eyebrow": "New season",
+    "heroTitle": "Everything you need, in a single store",
+    "heroSubtitle": "Discover curated products, compare prices in soles or dollars and check out in minutes.",
+    "heroCta": "Browse catalog",
+    "featured": "Featured",
+    "newArrivals": "New arrivals",
+    "categories": "Shop by category",
+    "viewAll": "View all",
+    "benefits": {
+      "shippingTitle": "Free shipping",
+      "shippingText": "On orders from {amount}",
+      "returnsTitle": "30-day returns",
+      "returnsText": "Change your mind at no cost",
+      "secureTitle": "Secure payment",
+      "secureText": "Simulated, protected checkout"
+    }
+  },
+  "catalog": {
+    "title": "Catalog",
+    "subtitle": "Filter, sort and find what you are looking for",
+    "searchPlaceholder": "Search by name or brand…",
+    "search": "Search",
+    "filters": "Filters",
+    "category": "Category",
+    "allCategories": "All categories",
+    "price": "Price ({currency})",
+    "min": "Min",
+    "max": "Max",
+    "rating": "Rating",
+    "ratingAny": "Any",
+    "ratingMin": "{value} stars & up",
+    "inStock": "In stock only",
+    "sort": "Sort by",
+    "sortOptions": {
+      "relevance": "Relevance",
+      "newest": "Newest",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "rating": "Top rated"
+    },
+    "apply": "Apply filters",
+    "clear": "Clear filters",
+    "results": {
+      "zero": "No products found",
+      "one": "1 product",
+      "other": "{count} products"
+    },
+    "resultsFor": "for “{query}”",
+    "empty": "We couldn't find products matching your criteria",
+    "emptyHint": "Try another search or clear the filters.",
+    "loading": "Loading products…"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}"
+  },
+  "product": {
+    "add": "Add to cart",
+    "adding": "Adding…",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "reviews": "Customer reviews",
+    "noReviews": "This product has no reviews yet.",
+    "features": "Features",
+    "related": "You may also like",
+    "description": "Description",
+    "availability": "Availability",
+    "sku": "SKU",
+    "brand": "Brand",
+    "category": "Category",
+    "ratingCount": {
+      "zero": "No reviews",
+      "one": "1 review",
+      "other": "{count} reviews"
+    },
+    "new": "New",
+    "sale": "Sale",
+    "gallery": "Image gallery",
+    "showImage": "Show image {n}",
+    "addedOn": "Listed {when}",
+    "unavailable": "Unavailable",
+    "view": "View details",
+    "taxIncluded": "Price includes VAT (IGV)"
+  },
+  "stock": {
+    "out": "Out of stock",
+    "low": {
+      "one": "Last unit!",
+      "other": "Only {count} left"
+    },
+    "ok": "In stock"
+  },
+  "rating": {
+    "label": "{value} out of 5 stars"
+  },
+  "cart": {
+    "title": "Your cart",
+    "badge": {
+      "zero": "Empty cart",
+      "one": "1 item in cart",
+      "other": "{count} items in cart"
+    },
+    "empty": "Your cart is empty",
+    "emptyHint": "Browse the catalog and add your favorite products.",
+    "continue": "Continue shopping",
+    "product": "Product",
+    "quantity": "Quantity",
+    "unitPrice": "Unit price",
+    "lineTotal": "Subtotal",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "igv": "Includes VAT (IGV 18%): {amount}",
+    "summary": "Order summary",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "update": "Update",
+    "added": "“{name}” was added to your cart",
+    "updated": "Cart updated",
+    "removed": "Product removed from cart",
+    "freeShippingHint": "Add {amount} more for free shipping",
+    "freeShippingReached": "You've got free shipping!",
+    "maxAvailable": "Max available: {count}",
+    "viewCart": "View cart"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Fill in your details to confirm the order",
+    "contact": "Contact details",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Mobile phone",
+    "shippingAddress": "Shipping address",
+    "address": "Address",
+    "district": "District",
+    "city": "City",
+    "reference": "Reference (optional)",
+    "payment": "Payment method",
+    "methods": {
+      "card": "Credit or debit card",
+      "yape": "Yape / Plin",
+      "cash": "Cash on delivery"
+    },
+    "cardNumber": "Card number",
+    "cardHolder": "Cardholder name",
+    "expiry": "Expiry (MM/YY)",
+    "cvv": "CVV",
+    "yapePhone": "Phone linked to Yape/Plin",
+    "cashNote": "You will pay in cash when you receive your order.",
+    "testCards": "Test cards: 4242 4242 4242 4242 (approved) · 4000 0000 0000 0002 (declined).",
+    "placeOrder": "Confirm and pay {amount}",
+    "processing": "Processing payment…",
+    "simulated": "Simulated payment: no real charge is made.",
+    "errorsTitle": "Please review the highlighted fields",
+    "secureNote": "We never store your full card number."
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email",
+    "phone": "Enter a 9-digit Peruvian mobile number",
+    "minLength": "Must be at least {min} characters",
+    "maxLength": "Must be at most {max} characters",
+    "cardNumber": "Invalid card number",
+    "expiry": "Invalid or expired date",
+    "cvv": "Invalid CVV",
+    "method": "Select a valid payment method",
+    "quantity": "Invalid quantity"
+  },
+  "order": {
+    "title": "Order confirmed",
+    "thanks": "Thank you for your purchase, {name}!",
+    "number": "Order no.",
+    "placedAt": "Date",
+    "summary": "Order details",
+    "shippingTo": "We will ship your order to",
+    "paymentMethod": "Payment method",
+    "cardEnding": "ending in {last4}",
+    "status": "Status",
+    "statuses": {
+      "confirmed": "Confirmed"
+    },
+    "emailNotice": "A confirmation was (simulated) sent to {email}.",
+    "continue": "Continue shopping"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for doesn't exist or was moved.",
+    "serverTitle": "Something went wrong",
+    "serverText": "An unexpected error occurred. Please try again in a few minutes.",
+    "backHome": "Back to home",
+    "generic": "An unexpected error occurred",
+    "notFound": "Resource not found",
+    "productNotFound": "Product not found",
+    "orderNotFound": "Order not found",
+    "invalidRequest": "Invalid request",
+    "stock": "Not enough stock for “{name}” (available: {available})",
+    "emptyCart": "Your cart is empty",
+    "declined": "The payment was declined by the issuer (simulation). Try another card.",
+    "validation": "Please review the data you entered",
+    "database": "Service temporarily unavailable"
+  },
+  "toast": {
+    "close": "Close notification"
+  },
+  "iso": {
+    "verified": "Isomorphism verified: the browser produced the same HTML (hash {hash}) without re-rendering.",
+    "mismatch": "Difference detected between server and browser HTML"
+  },
+  "xss": {
+    "title": "XSS demo: plain JavaScript vs. Handlebars",
+    "intro": "The same fragment (a user review) is generated in two ways with the same input. You can edit the input and run it again.",
+    "payload": "User-controlled input (review comment)",
+    "author": "Author",
+    "run": "Run demo",
+    "caseA": "Case A — Plain JavaScript (innerHTML + template literal)",
+    "caseB": "Case B — Handlebars ({{comment}} with automatic escaping)",
+    "source": "Code",
+    "output": "Generated HTML",
+    "result": "Rendered result",
+    "sandboxNote": "Isolated in a sandboxed iframe (opaque origin, no access to the store's cookies or DOM).",
+    "explanationTitle": "What happened?",
+    "explanationA": "innerHTML parses the user's text as markup: the <img> tag is created and its onerror attribute runs JavaScript.",
+    "explanationB": "Handlebars turns < > & \" ' ` = into HTML entities before inserting them: the browser shows the text but creates no tag.",
+    "limitsTitle": "Limits of automatic escaping",
+    "limits": {
+      "triple": "Triple braces {{{value}}} disable escaping: never used with user data.",
+      "url": "Inside href/src, a \"javascript:…\" value contains no dangerous characters: that's why the safeUrl helper exists.",
+      "script": "Inside <script>, <style> or event attributes (onclick) HTML escaping is not enough: data is serialized with the json helper into an application/json block.",
+      "unquoted": "Unquoted attributes let input break out of the context: every template quotes its attributes.",
+      "safeString": "A helper returning SafeString must escape everything it interpolates (see ratingStars and stockBadge)."
+    }
+  }
 }
