@@ -1,5 +1,7 @@
 # HB-ECOM — E-commerce isomórfico con Handlebars
 
+[![CI](https://github.com/Marco-Gomez06/sw608-hb-ecom/actions/workflows/ci.yml/badge.svg)](https://github.com/Marco-Gomez06/sw608-hb-ecom/actions/workflows/ci.yml)
+
 SW608 Lenguajes de Dominio Específico · UNI · Semestre 2026-II · **Proyecto 5 (Grupo E)**
 Stack: **Node.js + Express + MongoDB + Handlebars** (DSL de plantillas).
 
@@ -85,13 +87,15 @@ docker compose --profile seed run --rm seed    # carga el dataset semilla
 ## Pruebas
 
 ```bash
-npm test                 # 118 pruebas, cobertura de src/server + src/shared
+npm test                 # 130 pruebas, cobertura de src/server + src/shared
 npm run test:unit        # solo unitarias
 npm run test:integration # solo integración (MongoDB en memoria)
 
 # E2E en navegador (con la app corriendo en otra terminal)
 npm run test:e2e         # usa Chrome instalado; o CHROME_PATH=/ruta/a/chrome npm run test:e2e
 ```
+
+Reporte de cobertura del CI: en la pestaña **Actions**, abrir la ejecución de **CI** y descargar el artifact `coverage-node-20` o `coverage-node-22` (abrir `lcov-report/index.html`).
 
 Resultados y cobertura medidos: ver [`docs/09-implementacion.md`](docs/09-implementacion.md#96-cobertura-de-tests-y-ci).
 
