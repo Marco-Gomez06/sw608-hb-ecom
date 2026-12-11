@@ -48,3 +48,32 @@ La demo se hace sobre la URL pública; `localhost` queda solo como plan B (ver a
   Sin Docker: `npm install && npm run build && npm run seed:reset && npm start` con MongoDB local.
 - **Puerto ocupado (solo plan B)**: `PORT=3001 npm start`.
 - **Si falla el navegador**: mostrar `npm run test:e2e` y las capturas de `docs/prototipos/`.
+
+## Resultados del ensayo
+
+Ensayo del 2026-12-11 sobre https://hb-ecom.vercel.app. Lo hizo Marco con Claude Code, mediante
+peticiones HTTP a la URL pública, Chrome sin interfaz (playwright-core) y `npm test` en local.
+Para no dejar pedidos en Atlas, no se creó ninguna orden real en la URL pública: D-13, D-14 y el E2E
+de D-18 quedan pendientes para el ensayo presencial, seguidos de `seed:reset` sobre Atlas. Los carritos
+que se usaron en D-10, D-11 y D-16 se vaciaron al terminar.
+
+| Caso | Fecha | Resultado (OK / Falla) | Observación |
+|---|---|---|---|
+| D-01 | 2026-12-11 | OK (parcial) | La URL responde 200 y `/health` da `{"status":"ok","db":"up"}`. La API devuelve 36 productos y 6 categorías. No se revisó el log de build de Vercel ni Compass. |
+| D-02 | 2026-12-11 | OK | `build/manifest.json` tiene 32 plantillas (1 layout, 9 templates, 22 partials). En Chrome solo se descarga `/js/app.js`, sin ningún `.hbs`, y `HBECOM.renderer.hb.compile` es `undefined`. |
+| D-03 | 2026-12-11 | OK | Los 4 archivos existen. `catalog.hbs` incluye `{{> catalog-results}}`, y este incluye `{{> product-grid}}`. |
+| D-04 | 2026-12-11 | OK | `GET /api/products` con "audífonos" + Audio + 100–500 + 4★ + con stock + precio ascendente devuelve 2 productos (189 y 399) en orden. La página 2 trae 12 productos ordenados. No se probó el botón Atrás. |
+| D-05 | 2026-12-11 | No ensayado | Solo se comprobó que los 5 helpers existen en `src/shared/helpers/index.js`. Falta revisarlos visualmente en la UI. |
+| D-06 | 2026-12-11 | OK (parcial) | La ficha de "audifonos-inalambricos-anc" tiene 3 imágenes, stock 24, `maxQty` 10, 1 reseña y 4 relacionados. No se probaron en el navegador la galería ni los botones −/+. |
+| D-07 | 2026-12-11 | OK | Con cookies `lang=en; currency=USD` el nombre sale en inglés y el precio es 106.4 (S/ 399 / 3.75). |
+| D-08 | 2026-12-11 | OK | En `/productos?iso=1`: `isoCheck.ok: true`, `sameString: true`, `sameDom: true`, hash `854a0fbb` igual en servidor y cliente, `bootMutations: 0`. No se leyó el texto del aviso en pantalla. |
+| D-09 | 2026-12-11 | OK | `npx jest tests/unit/isomorphism.test.js`: 41 pruebas pasan. |
+| D-10 | 2026-12-11 | OK (API) | Gorra ×2: subtotal 138, envío 15, faltan 61. Con ×3: subtotal 207 y envío 0. Pedir una segunda unidad del Power bank da 409 "No hay stock suficiente… (disponible: 1)". No se revisaron el toast ni el contador en pantalla. |
+| D-11 | 2026-12-11 | OK (parcial) | Otra sesión con la misma cookie `hb_cart` ve el mismo carrito (4 unidades). No se abrió Compass. |
+| D-12 | 2026-12-11 | OK | Celular "12" y tarjeta `…4241` dan 422 con errores en `phone` y `cardNumber`. La tarjeta `4000 0000 0000 0002` da 402 "El pago fue rechazado…". |
+| D-13 | — | No ensayado | Crea una orden real en Atlas. Queda para el ensayo presencial. Localmente lo cubren `shop.test.js` y `orders.test.js`. |
+| D-14 | — | No ensayado | Depende de D-13 y de acceso a Atlas desde Compass. |
+| D-15 | 2026-12-11 | OK (parcial) | `/demo/xss` carga. En `/productos/barra-de-sonido-dolby` la reseña de "Hacker" sale escapada (`&lt;img src&#x3D;x…`, `&lt;script&gt;…`). No se ejecutaron los casos A/B del iframe. |
+| D-16 | 2026-12-11 | OK (HTTP) | El filtro por GET da 200. Agregar con el formulario HTML (`POST /carrito/items`) da 303 → `/carrito` y el producto aparece; eliminarlo deja "Tu carrito está vacío". No se probó con JavaScript desactivado en el navegador. |
+| D-17 | 2026-12-11 | OK | `/productos/no-existe` → 404 "Página no encontrada"; `/no-existe` con `lang=en` → 404 "Page not found". |
+| D-18 | 2026-12-11 | OK (parcial) | `npm test` en local: 130 pruebas pasan (ya no son 118: se sumaron las de M4), con 96.84 % de líneas cubiertas. El E2E contra el despliegue no se corrió porque crea una orden real. |
