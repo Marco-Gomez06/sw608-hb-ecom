@@ -1,7 +1,7 @@
 // {{formatCurrency amount}} o {{formatCurrency amount "USD"}}
 // Formatea un importe ya convertido a la moneda indicada (PEN/USD) según el idioma activo.
 // La conversión de moneda NO ocurre aquí: es lógica de negocio (pricingService).
-const { localeOf, currencyOf, isOptions } = require('./locale');
+const { currencyOf, isOptions } = require('./locale');
 
 const SUPPORTED = ['PEN', 'USD'];
 const cache = new Map();
@@ -22,8 +22,9 @@ module.exports = function formatCurrency(amount, currency, options) {
   const value = typeof amount === 'string' && amount.trim() !== '' ? Number(amount) : amount;
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
   const code = SUPPORTED.includes(currency) ? currency : currencyOf(options);
-  // El sol se muestra siempre como "S/" (convención peruana, también en inglés).
-  const locale = code === 'PEN' ? 'es-PE' : localeOf(options);
+  // Cada moneda usa su formato habitual en cualquier idioma: el sol como en Perú ("S/ 99.90")
+  // y el dólar como en EE. UU. ("$106.40", sin espacio).
+  const locale = code === 'PEN' ? 'es-PE' : 'en-US';
   return formatter(locale, code).format(value).replace(/\u00a0/g, ' ');
 };
 module.exports.SUPPORTED = SUPPORTED;

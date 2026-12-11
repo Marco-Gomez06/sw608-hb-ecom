@@ -29,7 +29,7 @@ describe('registro de helpers', () => {
 describe('formatCurrency', () => {
   test('formatea PEN y USD según idioma', () => {
     expect(render('{{formatCurrency 10}}')).toBe('S/ 10.00');
-    expect(render('{{formatCurrency 1234.5 "USD"}}')).toBe('$ 1,234.50');
+    expect(render('{{formatCurrency 1234.5 "USD"}}')).toBe('$1,234.50'); // el dólar sin espacio también en español
     expect(render('{{formatCurrency 1234.5 "USD"}}', { lang: 'en' })).toBe('$1,234.50');
     expect(render('{{formatCurrency 99.9}}', { lang: 'en' })).toBe('S/ 99.90');
   });
