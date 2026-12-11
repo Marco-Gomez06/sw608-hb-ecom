@@ -133,3 +133,13 @@ docs/       documentación académica (entregables 1–7) + trazabilidad
 | 7 | Repositorio y contribución | [docs/11-contribucion-lecciones.md](docs/11-contribucion-lecciones.md) |
 | — | Arquitectura, decisiones, datos/API, implementación | `docs/06` a `docs/09`, [`docs/openapi.yaml`](docs/openapi.yaml) |
 | — | Matriz de trazabilidad | [docs/13-trazabilidad.md](docs/13-trazabilidad.md) |
+
+## Despliegue en Vercel
+
+Demo pública: **https://hb-ecom.vercel.app**
+
+- La app Express corre como función serverless (`api/index.js`), que reutiliza `createApp()` y abre la conexión a MongoDB una vez por instancia. `vercel.json` reescribe todas las rutas hacia esa función y sirve `public/` desde el CDN.
+- Build: `npm ci` y `npm run build:prod` (precompila las plantillas y empaqueta el cliente).
+- Base de datos: MongoDB Atlas (cluster M0 gratuito). En Network Access se permite `0.0.0.0/0` porque Vercel no tiene IPs fijas.
+- Variables en Vercel: `MONGO_URI` (cadena de Atlas con la base `hb_ecom`), `NODE_ENV=production`, `COOKIE_SECURE=true` y `SEED_IF_EMPTY=true` (carga el dataset semilla la primera vez, si la base está vacía).
+- Rama de producción en Vercel: `deploy/vercel`.
