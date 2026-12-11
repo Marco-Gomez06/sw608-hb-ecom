@@ -6,4 +6,6 @@ build/
 public/js/app.js
 public/js/app.js.map
 .DS_Store
+# Datos de MongoDB local (npm run db)
 .data/
+.vercel

@@ -1,5 +1,159 @@
 openapi: 3.0.3
 info:
   title: HB-ECOM API
-  version: 0.1.0
-paths: {}
+  version: 1.0.0
+  description: >
+    API JSON de HB-ECOM. Devuelve los mismos view models que usa el renderizado en servidor,
+    para que el navegador los pase a las mismas plantillas Handlebars precompiladas.
+    Idioma y moneda se toman de las cookies `lang` y `currency` (o Accept-Language).
+servers:
+  - url: http://localhost:3000
+components:
+  schemas:
+    Meta:
+      type: object
+      properties:
+        lang: { type: string, enum: [es, en] }
+        currency: { type: string, enum: [PEN, USD] }
+        now: { type: integer, description: Epoch ms usado por relativeDate }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            status: { type: integer }
+            code: { type: string, example: errors.stock }
+            message: { type: string }
+            details: { type: object, additionalProperties: { type: string } }
+    ProductCard:
+      type: object
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        url: { type: string }
+        name: { type: string }
+        description: { type: string }
+        brand: { type: string }
+        image: { type: string }
+        price: { type: number }
+        compareAtPrice: { type: number, nullable: true }
+        discount: { type: integer }
+        rating: { type: number }
+        ratingCount: { type: integer }
+        stock: { type: integer }
+        inStock: { type: boolean }
+        isNew: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    Catalog:
+      type: object
+      properties:
+        total: { type: integer }
+        products: { type: array, items: { $ref: '#/components/schemas/ProductCard' } }
+        pagination: { type: object, nullable: true }
+        categories: { type: array, items: { type: object } }
+        sortOptions: { type: array, items: { type: object } }
+        url: { type: string }
+    Cart:
+      type: object
+      properties:
+        isEmpty: { type: boolean }
+        count: { type: integer }
+        items: { type: array, items: { type: object } }
+        subtotal: { type: number }
+        shipping: { type: number }
+        total: { type: number }
+        igv: { type: number }
+    CheckoutRequest:
+      type: object
+      required: [fullName, email, phone, address, district, city, paymentMethod]
+      properties:
+        fullName: { type: string, minLength: 3, maxLength: 80 }
+        email: { type: string, format: email }
+        phone: { type: string, pattern: '^9\d{8}$' }
+        address: { type: string, minLength: 5 }
+        district: { type: string }
+        city: { type: string }
+        reference: { type: string, maxLength: 200 }
+        paymentMethod: { type: string, enum: [card, yape, cash] }
+        cardNumber: { type: string, description: 'Luhn; 4000000000000002 = rechazada' }
+        cardHolder: { type: string }
+        expiry: { type: string, pattern: '^\d{2}/\d{2}$' }
+        cvv: { type: string, pattern: '^\d{3,4}$' }
+        yapePhone: { type: string }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+paths:
+  /api/products:
+    get:
+      summary: Buscar, filtrar, ordenar y paginar productos
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 80 } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: minPrice, in: query, schema: { type: number }, description: En la moneda activa }
+        - { name: maxPrice, in: query, schema: { type: number } }
+        - { name: minRating, in: query, schema: { type: integer, enum: [1, 2, 3, 4] } }
+        - { name: inStock, in: query, schema: { type: string, enum: ['1'] } }
+        - { name: sort, in: query, schema: { type: string, enum: [relevance, newest, priceAsc, priceDesc, rating] } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: Catálogo
+          content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Catalog' }, meta: { $ref: '#/components/schemas/Meta' } } } } }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/products/{slug}:
+    get:
+      summary: Detalle de producto
+      parameters: [{ name: slug, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Producto }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/cart:
+    get:
+      summary: Carrito actual (cookie hb_cart)
+      responses:
+        '200':
+          description: Carrito
+          content: { application/json: { schema: { type: object, properties: { data: { $ref: '#/components/schemas/Cart' }, meta: { $ref: '#/components/schemas/Meta' } } } } }
+  /api/cart/items:
+    post:
+      summary: Agregar producto
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [productId], properties: { productId: { type: string }, qty: { type: integer, minimum: 1, maximum: 99, default: 1 } } } } }
+      responses:
+        '201': { description: Carrito actualizado }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/cart/items/{productId}:
+    parameters: [{ name: productId, in: path, required: true, schema: { type: string } }]
+    patch:
+      summary: Cambiar cantidad (0 elimina)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, properties: { qty: { type: integer, minimum: 0, maximum: 99 } } } } }
+      responses:
+        '200': { description: Carrito actualizado }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      summary: Eliminar producto del carrito
+      responses:
+        '200': { description: Carrito actualizado }
+        '404': { $ref: '#/components/responses/Error' }
+  /api/checkout:
+    post:
+      summary: Checkout simulado
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CheckoutRequest' } } }
+      responses:
+        '201': { description: 'Orden creada: { data: { number, url, order } }' }
+        '400': { $ref: '#/components/responses/Error' }
+        '402': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }

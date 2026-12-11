@@ -1,0 +1,5 @@
+# Unifica las identidades de cada integrante para `git shortlog -sn` (docs/11).
+# Formato: Nombre canónico <correo canónico> Nombre usado <correo usado>
+Marco Gomez <244113647+Marco-Gomez06@users.noreply.github.com> <Marco-Gomez06@users.noreply.github.com>
+Marco Gomez <244113647+Marco-Gomez06@users.noreply.github.com> <marco.gomezfelix.23@gmail.com>
+Marco Gomez <244113647+Marco-Gomez06@users.noreply.github.com> Marco-Gomez06 <244113647+Marco-Gomez06@users.noreply.github.com>

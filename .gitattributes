@@ -1,0 +1,9 @@
+# Finales de línea LF en todos los sistemas: el HTML generado por las plantillas
+# debe ser idéntico en Windows, Linux y macOS (lo verifica el isomorfismo).
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.ico binary
+*.wt binary
