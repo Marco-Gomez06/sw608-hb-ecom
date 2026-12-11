@@ -5,6 +5,7 @@ const config = require('./config');
 const db = require('./config/db');
 const pages = require('./routes/pages');
 const api = require('./routes/api');
+const health = require('./routes/health');
 const cookies = require('./middleware/cookies');
 const preferences = require('./middleware/preferences');
 const cartId = require('./middleware/cartId');
@@ -27,6 +28,7 @@ function createApp() {
   app.use(preferences);
   app.use(cartId);
   app.use(pageContext.install);
+  app.use('/health', health);
   app.use('/api', api);
   app.use('/', pages);
   app.use(notFound);
