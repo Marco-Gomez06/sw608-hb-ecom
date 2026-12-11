@@ -20,22 +20,25 @@ function stockError(product, available) {
   return AppError.conflict('errors.stock', { name: product.name, available });
 }
 
-// Devuelve { lines: [{ product, qty, unitPrice, lineTotal, adjusted }], totals }
-// Descarta productos que ya no existen y ajusta cantidades al stock actual.
+// Devuelve { lines: [{ product, qty, unitPrice, lineTotal, adjusted }], totals, soldOut }
+// Descarta productos que ya no existen y ajusta cantidades al stock actual. Los productos
+// que se agotaron se informan en soldOut para que el checkout avise en vez de omitirlos.
 async function getCart(cartId) {
   const cart = await cartRepo.findByCartId(cartId);
   const items = cart ? cart.items : [];
-  if (items.length === 0) return { lines: [], totals: computeTotals([]) };
+  if (items.length === 0) return { lines: [], totals: computeTotals([]), soldOut: [] };
   const products = await productRepo.findByIds(items.map((i) => i.product));
   const byId = new Map(products.map((p) => [String(p._id), p]));
   const lines = [];
+  const soldOut = [];
   for (const item of items) {
     const product = byId.get(String(item.product));
-    if (!product || product.stock <= 0) continue;
+    if (!product) continue;
+    if (product.stock <= 0) { soldOut.push({ product, qty: item.qty }); continue; }
     const qty = Math.min(item.qty, product.stock);
     lines.push({ product, qty, unitPrice: product.price, lineTotal: Math.round(product.price * qty * 100) / 100, adjusted: qty !== item.qty });
   }
-  return { lines, totals: computeTotals(lines) };
+  return { lines, totals: computeTotals(lines), soldOut };
 }
 
 async function persist(cartId, lines) {
@@ -74,8 +77,14 @@ async function removeItem(cartId, productId) {
   return persist(cartId, next);
 }
 
+// Quita del carrito guardado los productos agotados y devuelve el error de stock del primero.
+async function dropSoldOut(cartId, soldOut, lines) {
+  await cartRepo.saveItems(cartId, lines.map((l) => ({ product: l.product._id, qty: l.qty })));
+  return stockError(soldOut[0].product, 0);
+}
+
 function clear(cartId) {
   return cartRepo.clear(cartId);
 }
 
-module.exports = { MAX_QTY, parseQty, getCart, addItem, updateItem, removeItem, clear };
+module.exports = { MAX_QTY, parseQty, getCart, addItem, updateItem, removeItem, dropSoldOut, clear };

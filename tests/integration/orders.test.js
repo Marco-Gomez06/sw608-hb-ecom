@@ -69,3 +69,41 @@ describe('pedidos', () => {
     expect(above.saved).toMatchObject({ subtotal: 208, shipping: 0, total: 208 });
   });
 });
+
+describe('producto agotado al pagar', () => {
+  test('responde 409 con el nombre del producto, lo quita del carrito y no cobra sin avisar', async () => {
+    const agent = agentWith('lang=es; currency=PEN');
+    const ok = await slugId('gorra-deportiva');
+    const gone = await slugId('casco-de-ciclismo');
+    await agent.post('/api/cart/items').send({ productId: ok, qty: 1 });
+    await agent.post('/api/cart/items').send({ productId: gone, qty: 1 });
+    const stockOk = (await Product.findById(ok)).stock;
+    await Product.updateOne({ _id: gone }, { $set: { stock: 0 } }); // otro cliente compró el último
+
+    const res = await agent.post('/api/checkout').send(CASH);
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('errors.stock');
+    expect(res.body.error.message).toBe('No hay stock suficiente para «Casco de ciclismo con luz LED» (disponible: 0)');
+    expect((await Product.findById(ok)).stock).toBe(stockOk); // no se reservó nada
+    const cart = (await agent.get('/api/cart')).body.data;
+    expect(cart.items.map((i) => i.slug)).toEqual(['gorra-deportiva']);
+
+    // Con el aviso visto, el segundo intento compra lo que queda.
+    const again = await agent.post('/api/checkout').send(CASH);
+    expect(again.status).toBe(201);
+    expect(again.body.data.order.items.map((i) => i.slug)).toEqual(['gorra-deportiva']);
+  });
+
+  test('si todo el carrito se agotó responde 409, no "carrito vacío"', async () => {
+    const agent = agentWith('lang=es; currency=PEN');
+    const id = await slugId('set-de-sartenes');
+    await agent.post('/api/cart/items').send({ productId: id, qty: 1 });
+    await Product.updateOne({ _id: id }, { $set: { stock: 0 } });
+    const res = await agent.post('/api/checkout').send(CASH);
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('errors.stock');
+    const again = await agent.post('/api/checkout').send(CASH);
+    expect(again.status).toBe(400);
+    expect(again.body.error.code).toBe('errors.emptyCart');
+  });
+});

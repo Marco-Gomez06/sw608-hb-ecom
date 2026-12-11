@@ -115,7 +115,10 @@ async function reserveStock(lines) {
 async function placeOrder(cartId, input, { lang = 'es', currency = 'PEN' } = {}) {
   const { valid, errors, value } = validateCheckout(input);
   if (!valid) throw AppError.validation(errors);
-  const { lines, totals } = await cartService.getCart(cartId);
+  const { lines, totals, soldOut } = await cartService.getCart(cartId);
+  // Un producto se agotó desde que se agregó (p. ej., otro cliente pagó antes): se avisa con 409
+  // y se quita del carrito, en lugar de responder "carrito vacío" o cobrar sin él.
+  if (soldOut.length > 0) throw await cartService.dropSoldOut(cartId, soldOut, lines);
   if (lines.length === 0) throw AppError.badRequest('errors.emptyCart');
 
   const payment = simulatePayment(value);
