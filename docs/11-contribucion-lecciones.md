@@ -15,7 +15,7 @@ git log origin/dev --no-merges --format='%an | %ad | %s' --date=short
 | Integrante | Módulo | Commits | Principales aportes (enlazar commits/PRs) |
 |---|---|---|---|
 | Gomez | M1 · Núcleo DSL | _pendiente_ | _pendiente_ |
-| Muñoz | M2 · Isomorfismo + i18n | _pendiente_ | _pendiente_ |
+| Muñoz | M2 · Isomorfismo + i18n | 6 | PR #14 (`feature/m2-i18n-check`): verificador de traducciones `npm run i18n:check` (`fa08fac`) y su paso en el CI (`11737f7`), pruebas del verificador (`1377dda`), pruebas de idioma y moneda no soportados (`2b5c246`), más plantillas y un caso con contenido peligroso en la prueba de isomorfismo (`db05602`) y `docs/11`. Los commits se subieron desde la cuenta `Marco-Gomez06` |
 | Ramirez | M3 · Backend + datos + catálogo | 6 | PR #3 (`04512af`: datos semilla, estilos CSS, imágenes SVG y demo XSS); `feature/m3-health` (endpoint `GET /health`, pruebas de `/health` y casos borde de catálogo, OpenAPI y `docs/11`) |
 | Zuñiga | M4 · Carrito + checkout + calidad | 6 | PR #12 (`feature/m4-ci-concurrencia`): prueba de concurrencia del stock (`084b0ec`), pruebas de pedido contra entrega, en USD y del límite de envío gratis (`cd58ffd`), CI con matriz Node 20/22 y artifact de cobertura (`c290546`), badge del CI en el README (`f88dd66`), resultados del ensayo de la demo (`6e3499a`) y `docs/11`. Los commits se subieron desde la cuenta `Marco-Gomez06` |
 
@@ -30,7 +30,7 @@ Estado al 2026-12-11 (`git branch -r`, `git log origin/dev --merges`):
 | `feature/03-datos-estilos-y-xss` | Ramirez | #3 | _por confirmar_ | Integrado en `dev` |
 | `deploy/vercel` | Gomez | — | — | Rama de producción en Vercel; integrada en `feature/hb-ecom-integral` |
 | `feature/hb-ecom-integral` | Gomez | _#_ | _pendiente_ | Al día con `dev`; PR hacia `dev` pendiente |
-| `feature/m2-i18n-check` | Muñoz | _#_ | _pendiente_ | Por crear |
+| `feature/m2-i18n-check` | Muñoz | #14 | Ramirez (revisión cruzada) | PR hacia `dev` |
 | `feature/m3-despliegue` | Ramirez | _#_ | _pendiente_ | Por crear |
 | `feature/m3-health` | Ramirez | _pendiente_ | Zuñiga | Lista para PR hacia `dev` |
 | `feature/m4-ci-concurrencia` | Zuñiga | #12 | Muñoz (revisión cruzada) | PR hacia `dev` |
@@ -80,6 +80,12 @@ Cada integrante escribe las suyas, en sus palabras y en su propio commit
 - **Las traducciones se desincronizan sin que nadie lo note.** Con dos idiomas y plurales
   `zero/one/other` es fácil dejar claves huérfanas. Lo que haría distinto: tener el verificador de
   locales en CI desde el principio, no al final.
+- **Un verificador de traducciones tiene que distinguir error de aviso.** `npm run i18n:check`
+  falla solo si una clave usada en vistas o en el cliente no existe, o si los idiomas no coinciden.
+  Las 47 claves que solo usa el servidor (`errors.*`, `validation.*`) se listan como aviso; si
+  fueran error, el CI fallaría siempre y nadie le haría caso. Las claves que se pasan como variable
+  (`{{t labelKey}}`) no se pueden revisar estáticamente, por eso también se buscan en los hashes
+  `labelKey="…"`.
 
 ### Ramirez (M3 · Backend + datos + catálogo)
 
