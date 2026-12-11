@@ -6,6 +6,16 @@ const { createApp } = require('../src/server/app');
 const { getRenderer } = require('../src/server/view/renderer');
 
 let app = null;
+
+// Con SEED_IF_EMPTY=true, la primera instancia carga el dataset semilla si la base está vacía
+// (evita tener que ejecutar `npm run seed` contra Atlas desde una PC).
+async function seedIfEmpty() {
+  if (process.env.SEED_IF_EMPTY !== 'true') return;
+  const Product = require('../src/server/models/Product');
+  if (await Product.estimatedDocumentCount() > 0) return;
+  const { seed } = require('../scripts/seed');
+  await seed({ log: console.log });
+}
 let connecting = null;
 
 function ready() {
@@ -14,6 +24,7 @@ function ready() {
     connecting = (async () => {
       getRenderer();
       await db.connect(config.mongoUri);
+      await seedIfEmpty();
       app = app || createApp();
       return app;
     })().finally(() => { connecting = null; });

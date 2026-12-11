@@ -6,7 +6,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{build/**,src/**}",
+      "includeFiles": "{build/**,src/**,scripts/seed.js,scripts/data/**}",
       "maxDuration": 30
     }
   },
