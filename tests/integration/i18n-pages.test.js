@@ -23,9 +23,9 @@ describe('idioma y moneda', () => {
     expect(r2.text).toContain('<html lang="es">'); // solo cambió la moneda
     const shown = prices(r2.text);
     expect(shown.length).toBeGreaterThan(0);
-    // En español el formato es-PE pone un espacio tras el símbolo: "$ 106.40".
-    shown.forEach((p) => expect(p).toMatch(/^\$ [\d,.]+$/));
-    expect(shown).toContain('$ 106.40'); // S/ 399 / 3.75
+    // El dólar usa el formato de EE. UU. también en español: "$106.40", sin espacio.
+    shown.forEach((p) => expect(p).toMatch(/^\$[\d,.]+$/));
+    expect(shown).toContain('$106.40'); // S/ 399 / 3.75
   });
 
   test('idioma no soportado (?lang=fr o cookie lang=fr): la página sale en español', async () => {
