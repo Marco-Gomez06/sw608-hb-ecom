@@ -1,5 +1,37 @@
-<ul id="r"></ul>
-<script>
-  const reviews = [{ author: "Ana", comment: "<img src=x onerror=alert('XSS')>" }];
-  r.innerHTML = reviews.map(x => `<li><b>${x.author}</b>: ${x.comment}</li>`).join('');
-</script>
+<!DOCTYPE html>
+<!--
+  CASO A — JavaScript puro (DELIBERADAMENTE VULNERABLE).
+  Se sirve en /demo/xss/vulnerable y solo se muestra dentro de un <iframe sandbox="allow-scripts">
+  (origen opaco: no puede leer cookies ni el DOM de la tienda). También puede abrirse
+  directamente como archivo local para la demostración.
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Caso A · innerHTML</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; color: #14151a; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .review { border: 1px solid #e4e5ee; border-radius: 10px; padding: 10px 12px; }
+    .review p { margin: 6px 0 0; }
+    .pwned { background: #b91c1c; color: #fff; padding: 8px 10px; border-radius: 8px; font-weight: 700; margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <ul id="list"></ul>
+  <script>
+    // Entrada controlada por el usuario (en la app viene de la URL del iframe).
+    var params = new URLSearchParams(location.search);
+    var review = {
+      author: params.get('author') || 'Ana',
+      comment: params.get('payload') || "<img src=x onerror=\"document.body.insertAdjacentHTML('beforeend','<p class=pwned>XSS ejecutado</p>')\">"
+    };
+    // ❌ Template literal + innerHTML: el texto del usuario se interpreta como HTML.
+    document.getElementById('list').innerHTML = `
+<li class="review">
+  <strong>${review.author}</strong>
+  <p>${review.comment}</p>
+</li>`;
+  </script>
+</body>
+</html>
