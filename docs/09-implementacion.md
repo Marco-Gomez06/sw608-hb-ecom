@@ -103,4 +103,16 @@ mismo módulo compartido cubierto arriba.
 ## 9.7 Despliegue (URL pública / contenedor)
 
 Contenedor: `Dockerfile` (build minificado y `npm prune --omit=dev`) y `docker-compose.yml`
-(MongoDB 7 con healthcheck + app + servicio `seed` opcional). No hay URL pública desplegada.
+(MongoDB 7 con healthcheck + app + servicio `seed` opcional).
+
+URL pública: **<https://hb-ecom.vercel.app>** (Vercel + MongoDB Atlas M0).
+
+- `api/index.js` es la entrada serverless: reutiliza el mismo `createApp()` que `npm start` y abre
+  la conexión a MongoDB una vez por instancia. Si no puede conectarse responde `503`.
+- `vercel.json` instala también las devDependencies (`npm ci --include=dev`, para esbuild), ejecuta
+  `npm run build:prod`, sirve `public/` desde el CDN y reescribe el resto de rutas hacia la función.
+- Con `SEED_IF_EMPTY=true` la función carga el dataset semilla si la base está vacía o tiene
+  productos sin categoría. Un documento de bloqueo por despliegue (`seedlocks`) evita que varias
+  instancias lo ejecuten a la vez.
+- Rama de producción en Vercel: `deploy/vercel`. Pasos y variables en la sección
+  **Despliegue en Vercel** del `README.md`.

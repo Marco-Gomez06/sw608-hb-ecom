@@ -1,9 +1,10 @@
 # 13. Matriz de Trazabilidad
 
 Requisitos de la tarjeta del **Proyecto 5 (HB-ECOM)** y de la estructura obligatoria de
-entregables → implementación → evidencia verificable. Estado verificado el 2026-12-10 con
-`npm test` (118/118), `npm run lint` (sin errores) y `npm run test:e2e` (9/9 en Chrome) sobre
-MongoDB real.
+entregables → implementación → evidencia verificable. Estado verificado el 2026-12-11 en
+Windows 11 (Node 22) con `npm test` (118/118), `npm run lint` (sin errores) y
+`npm run test:e2e` (9/9 en Chrome) sobre MongoDB real (`npm run db`). Demo pública en
+<https://hb-ecom.vercel.app> (ver `docs/09` §9.7).
 
 ## Requisitos verificables de la tarjeta
 
@@ -40,7 +41,8 @@ MongoDB real.
 | Descriptor | Evidencia |
 |---|---|
 | Tests automatizados que cubren el núcleo (≥ 60 % del módulo crítico) | 96.8 % de líneas en `src/server` + `src/shared`; servicios 98.45 % (`docs/09` §9.6) |
-| README reproducible (clone → install → run) | `README.md`; probado desde cero en contenedor Linux con Node 22 |
+| README reproducible (clone → install → run) | `README.md`; probado desde cero en contenedor Linux con Node 22 y en Windows 11 (`.gitattributes` fuerza LF para que el HTML generado sea idéntico en ambos) |
+| Demo desplegada (criterio E) | <https://hb-ecom.vercel.app> — `api/index.js`, `vercel.json`, `docs/09` §9.7 |
 | Estructura modular | `docs/06-arquitectura-c4.md`, `docs/contratos.md` |
 | Especificación de requisitos completa | `docs/05-requisitos.md` |
 | CI | `.github/workflows/ci.yml` (lint → build → test) |

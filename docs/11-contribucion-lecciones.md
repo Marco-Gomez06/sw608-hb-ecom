@@ -21,12 +21,18 @@ git log origin/dev --no-merges --format='%an | %ad | %s' --date=short
 
 ## 11.2 Ramas y PRs
 
+Estado al 2026-12-11 (`git branch -r`, `git log origin/dev --merges`):
+
 | Rama | Autor | PR | Revisor | Estado |
 |---|---|---|---|---|
-| `feature/hb-ecom-integral` | Gomez | _#_ | _pendiente_ | _pendiente_ |
-| `feature/m2-i18n-check` | Muñoz | _#_ | _pendiente_ | _pendiente_ |
-| `feature/m3-despliegue` | Ramirez | _#_ | _pendiente_ | _pendiente_ |
-| `feature/m4-ci-concurrencia` | Zuñiga | _#_ | _pendiente_ | _pendiente_ |
+| `feature/m1-handlebars-core` | Gomez | — | — | Estructura inicial (ya contenida en `dev`) |
+| `feature/01-nucleo-isomorfico` | Gomez | #1 | _por confirmar_ | Integrado en `dev` |
+| `feature/03-datos-estilos-y-xss` | Ramirez | #3 | _por confirmar_ | Integrado en `dev` |
+| `deploy/vercel` | Gomez | — | — | Rama de producción en Vercel; integrada en `feature/hb-ecom-integral` |
+| `feature/hb-ecom-integral` | Gomez | _#_ | _pendiente_ | Al día con `dev`; PR hacia `dev` pendiente |
+| `feature/m2-i18n-check` | Muñoz | _#_ | _pendiente_ | Por crear |
+| `feature/m3-despliegue` | Ramirez | _#_ | _pendiente_ | Por crear |
+| `feature/m4-ci-concurrencia` | Zuñiga | _#_ | _pendiente_ | Por crear |
 
 ## 11.3 Lecciones aprendidas
 

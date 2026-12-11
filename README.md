@@ -23,8 +23,9 @@ La matriz de trazabilidad completa está en [`docs/13-trazabilidad.md`](docs/13-
 ## Requisitos
 
 - Node.js 20 o superior (probado con Node 22).
-- MongoDB 6/7/8 local, o Docker. Las pruebas automatizadas levantan su propio MongoDB
-  (`mongodb-memory-server`), no necesitan instalación.
+- MongoDB 6/7/8 local, Docker, o nada: `npm run db` levanta un MongoDB local persistente
+  (`mongodb-memory-server`, datos en `.data/`). Las pruebas automatizadas levantan su propio
+  MongoDB y no necesitan instalación.
 
 ## Ejecución (clone → install → run)
 
@@ -32,6 +33,7 @@ La matriz de trazabilidad completa está en [`docs/13-trazabilidad.md`](docs/13-
 git clone https://github.com/Marco-Gomez06/sw608-hb-ecom.git && cd sw608-hb-ecom
 cp .env.example .env          # Windows: copy .env.example .env
 npm install
+npm run db                    # opcional, en otra terminal: MongoDB local sin instalar nada
 npm run build                 # precompila las plantillas y empaqueta el cliente
 npm run seed                  # 6 categorías y 36 productos en MongoDB
 npm start                     # http://localhost:3000
@@ -60,6 +62,7 @@ docker compose --profile seed run --rm seed    # carga el dataset semilla
 | `npm run build:prod` | Build minificado |
 | `npm start` | Servidor Express (requiere el build) |
 | `npm run dev` | Build + watch + reinicio automático |
+| `npm run db` | MongoDB local persistente en `127.0.0.1:27017` (dejarlo corriendo en otra terminal) |
 | `npm run seed` / `npm run seed:reset` | Carga el dataset (con `--reset` también borra pedidos y carritos) |
 | `npm run images` | Regenera las ilustraciones SVG de productos |
 | `npm test` | Build + Jest (unitarias + integración con MongoDB real) + cobertura |

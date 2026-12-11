@@ -53,16 +53,13 @@ Rama: `feature/m3-despliegue`
 1. **Endpoint de salud** `GET /health`:
    - Responde `200 {"status":"ok","db":"up"}` si Mongoose está conectado (`mongoose.connection.readyState === 1`) y `503` si no.
    - Agregar la ruta en `src/server/routes/`, una prueba en `tests/integration/pages.test.js` y documentarla en `docs/openapi.yaml`.
-2. **Despliegue público** (criterio E de la rúbrica):
-   - Crear un cluster gratuito en MongoDB Atlas (M0), un usuario y permitir el acceso de red.
-   - Crear un Web Service en Render conectado al repo (rama `dev` o `main`):
-     - Build: `npm ci && npm run build:prod`
-     - Start: `npm start`
-     - Health check: `/health`
-     - Variables: `MONGO_URI` (Atlas), `NODE_ENV=production`, `COOKIE_SECURE=true`
-   - Cargar los datos con `MONGO_URI=<atlas> npm run seed` desde tu PC.
-   - Recorrer la URL pública con el guion D-04 a D-14 y anotar cualquier fallo.
-3. Agregar al `README.md` una sección **Despliegue** con los pasos y la URL pública (sin contraseñas).
+2. **Verificar el despliegue público** (criterio E de la rúbrica):
+   - La demo ya está publicada en Vercel con MongoDB Atlas: <https://hb-ecom.vercel.app>
+     (`api/index.js`, `vercel.json`, sección **Despliegue en Vercel** del `README.md`).
+   - Recorrer la URL pública con el guion D-04 a D-14 y anotar cualquier fallo en el PR.
+   - Cuando exista `/health`, comprobar que responde `200` en la URL pública.
+3. Completar la sección **Despliegue en Vercel** del `README.md` con lo que encuentres al verificar
+   (sin contraseñas ni cadenas de conexión).
 4. Ensayar y dominar D-01, D-04, D-06 y D-17. Debes poder explicar modelos, repositorios, presenters y el seed.
 5. Escribir tus lecciones aprendidas en `docs/11` (sección Ramirez), en un commit propio.
 
