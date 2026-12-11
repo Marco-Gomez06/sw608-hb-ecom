@@ -17,7 +17,7 @@ git log origin/dev --no-merges --format='%an | %ad | %s' --date=short
 | Gomez | M1 · Núcleo DSL | _pendiente_ | _pendiente_ |
 | Muñoz | M2 · Isomorfismo + i18n | _pendiente_ | _pendiente_ |
 | Ramirez | M3 · Backend + datos + catálogo | 6 | PR #3 (`04512af`: datos semilla, estilos CSS, imágenes SVG y demo XSS); `feature/m3-health` (endpoint `GET /health`, pruebas de `/health` y casos borde de catálogo, OpenAPI y `docs/11`) |
-| Zuñiga | M4 · Carrito + checkout + calidad | _pendiente_ | _pendiente_ |
+| Zuñiga | M4 · Carrito + checkout + calidad | 6 | PR #12 (`feature/m4-ci-concurrencia`): prueba de concurrencia del stock (`084b0ec`), pruebas de pedido contra entrega, en USD y del límite de envío gratis (`cd58ffd`), CI con matriz Node 20/22 y artifact de cobertura (`c290546`), badge del CI en el README (`f88dd66`), resultados del ensayo de la demo (`6e3499a`) y `docs/11`. Los commits se subieron desde la cuenta `Marco-Gomez06` |
 
 ## 11.2 Ramas y PRs
 
@@ -33,7 +33,7 @@ Estado al 2026-12-11 (`git branch -r`, `git log origin/dev --merges`):
 | `feature/m2-i18n-check` | Muñoz | _#_ | _pendiente_ | Por crear |
 | `feature/m3-despliegue` | Ramirez | _#_ | _pendiente_ | Por crear |
 | `feature/m3-health` | Ramirez | _pendiente_ | Zuñiga | Lista para PR hacia `dev` |
-| `feature/m4-ci-concurrencia` | Zuñiga | _#_ | _pendiente_ | Por crear |
+| `feature/m4-ci-concurrencia` | Zuñiga | #12 | Muñoz (revisión cruzada) | PR hacia `dev` |
 
 ## 11.3 Lecciones aprendidas
 
@@ -122,7 +122,13 @@ Cada integrante escribe las suyas, en sus palabras y en su propio commit
   detectaron problemas (índices, conexión en Jest) que los mocks ocultaban. Lo que haría distinto:
   probar los casos borde de pago (tarjeta vencida, cantidad > 99, contra entrega en `pending`)
   desde que se escribe cada regla, no al final.
-- **Una suite en verde no reemplaza el guion de demo.** Los 118 tests y los 9 E2E dan confianza,
+- **Una prueba de concurrencia tiene que poder fallar.** Con `Promise.all`, dos y cinco clientes pagan
+  a la vez por las últimas unidades; con el decremento condicional solo ganan tantos como unidades hay.
+  Para comprobar que la prueba mide algo, se reemplazó temporalmente `decrementStock` por "leer y
+  luego escribir": la prueba falló (se vendió de más), lo que confirma que detecta la condición de carrera.
+- **El CI debe probar las versiones que se usan de verdad.** La matriz Node 20/22 y el artifact de
+  cobertura por versión permiten ver en el PR si algo depende de la versión de Node.
+- **Una suite en verde no reemplaza el guion de demo.** Los 130 tests y los 9 E2E dan confianza,
   pero el recorrido manual del guion (`docs/10`) sigue siendo el que revela problemas de entorno.
 
 ### Lecciones del grupo
