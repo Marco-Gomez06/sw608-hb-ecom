@@ -38,7 +38,7 @@ function build({ outDir = OUT_DIR, quiet = false } = {}) {
       try {
         spec = Handlebars.precompile(source, OPTIONS);
       } catch (err) {
-        throw new Error('Error de sintaxis Handlebars en ' + path.relative(ROOT, file) + ':\n' + err.message);
+        throw new Error('Error de sintaxis Handlebars en ' + path.relative(ROOT, file).replace(/\\/g, '/') + ':\n' + err.message);
       }
       manifest.levels[level][name] = {
         source: path.relative(ROOT, file).replace(/\\/g, '/'),
