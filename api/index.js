@@ -7,15 +7,29 @@ const { getRenderer } = require('../src/server/view/renderer');
 
 let app = null;
 
-// Con SEED_IF_EMPTY=true, la primera instancia carga el dataset semilla si la base está vacía
-// (evita tener que ejecutar `npm run seed` contra Atlas desde una PC).
+// Con SEED_IF_EMPTY=true se carga el dataset semilla si la base está vacía o inconsistente
+// (productos que apuntan a categorías inexistentes). Evita ejecutar `npm run seed` contra Atlas
+// desde una PC. Varias instancias pueden arrancar a la vez: un documento de bloqueo con _id único
+// por despliegue garantiza que solo una de ellas ejecute el seed.
 async function seedIfEmpty() {
   if (process.env.SEED_IF_EMPTY !== 'true') return;
+  const mongoose = require('mongoose');
   const Product = require('../src/server/models/Product');
-  if (await Product.estimatedDocumentCount() > 0) return;
+  const Category = require('../src/server/models/Category');
+  const catIds = await Category.distinct('_id');
+  const healthy = catIds.length > 0 && await Product.exists({}) && !(await Product.exists({ category: { $nin: catIds } }));
+  if (healthy) return;
+  const lockId = 'seed:' + (process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_URL || 'local');
+  try {
+    await mongoose.connection.collection('seedlocks').insertOne({ _id: lockId, at: new Date() });
+  } catch (err) {
+    if (err.code === 11000) return; // otra instancia ya está cargando los datos
+    throw err;
+  }
   const { seed } = require('../scripts/seed');
   await seed({ log: console.log });
 }
+
 let connecting = null;
 
 function ready() {
