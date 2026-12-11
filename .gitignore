@@ -6,3 +6,4 @@ build/
 public/js/app.js
 public/js/app.js.map
 .DS_Store
+.vercel
