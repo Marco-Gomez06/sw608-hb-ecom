@@ -34,24 +34,29 @@ async function raceCheckout(slug, clients, stock) {
   await Product.updateOne({ _id: id }, { $set: { stock } });
   const ordersBefore = await Order.countDocuments({ 'items.product': id });
   const responses = await Promise.all(agents.map((agent) => agent.post('/api/checkout').send(CASH)));
+  const statuses = responses.map((r) => r.status);
   return {
-    statuses: responses.map((r) => r.status).sort(),
+    won: statuses.filter((st) => st === 201).length,
+    // El que pierde recibe 409 (leyó su carrito antes de que el ganador reservara) o
+    // 400 "carrito vacío" (lo leyó después: getCart descarta líneas sin stock). Depende del orden.
+    rejected: statuses.filter((st) => st === 409 || st === 400).length,
+    other: statuses.filter((st) => ![201, 400, 409].includes(st)),
     newOrders: (await Order.countDocuments({ 'items.product': id })) - ordersBefore,
     finalStock: (await Product.findById(id).lean()).stock,
   };
 }
 
 describe('concurrencia en el checkout', () => {
-  test('dos pagos simultáneos por la última unidad: uno gana y el otro recibe 409', async () => {
+  test('dos pagos simultáneos por la última unidad: uno gana y el otro es rechazado', async () => {
     const r = await raceCheckout('cargador-gan-65w', 2, 1);
-    expect(r.statuses).toEqual([201, 409]);
+    expect(r).toMatchObject({ won: 1, rejected: 1, other: [] });
     expect(r.newOrders).toBe(1);
     expect(r.finalStock).toBe(0);
   });
 
   test('cinco pagos simultáneos con stock 2: exactamente 2 órdenes y stock nunca negativo', async () => {
     const r = await raceCheckout('botella-termica', 5, 2);
-    expect(r.statuses).toEqual([201, 201, 409, 409, 409]);
+    expect(r).toMatchObject({ won: 2, rejected: 3, other: [] });
     expect(r.newOrders).toBe(2);
     expect(r.finalStock).toBe(0);
   });
