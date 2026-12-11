@@ -8,8 +8,15 @@ info:
     Idioma y moneda se toman de las cookies `lang` y `currency` (o Accept-Language).
 servers:
   - url: http://localhost:3000
+  - url: https://hb-ecom.vercel.app
 components:
   schemas:
+    Health:
+      type: object
+      required: [status, db]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        db: { type: string, enum: [up, down] }
     Meta:
       type: object
       properties:
@@ -86,6 +93,16 @@ components:
       description: Error
       content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
 paths:
+  /health:
+    get:
+      summary: Estado de salud de la aplicación y conexión a MongoDB
+      responses:
+        '200':
+          description: Aplicación operativa y MongoDB conectado
+          content: { application/json: { schema: { $ref: '#/components/schemas/Health' } } }
+        '503':
+          description: MongoDB no conectado
+          content: { application/json: { schema: { $ref: '#/components/schemas/Health' } } }
   /api/products:
     get:
       summary: Buscar, filtrar, ordenar y paginar productos
