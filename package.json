@@ -10,6 +10,7 @@
     "build:templates": "node scripts/build-templates.js",
     "build:client": "node scripts/build-client.js",
     "build:prod": "node scripts/build.js --minify",
+    "db": "node scripts/local-db.js",
     "seed": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset",
     "images": "node scripts/generate-images.js",
